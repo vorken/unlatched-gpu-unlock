@@ -32,9 +32,9 @@ File/line counts are not used as an authorship or ownership percentage.
 
 yuuichirou0808's [porting notes](https://github.com/yuuichirou0808/nvidia-gpu-unlock-windows/blob/main/docs/PORTING.md)
 already describe Code 43 after a successful unlock and its repair through
-restoring Windows-programmed PCI state, including MSI/MSI-X. Our narrow MSI
+restoring Windows-programmed PCI state, including MSI/MSI-X. THis narrow MSI
 handoff implementation and laptop-specific analysis are independent work;
-we do not claim to be the first Windows port or the first PCI-state repair.
+i do not claim to be the first Windows port or the first PCI-state repair.
 No implementation from that unlicensed design reference is included.
 
 The inherited engine is identified by the direct-base commit above, rather
