@@ -82,7 +82,7 @@ later run (67.0/65.2/32.8 TFLOPS); the cause is unestablished.
 
 **Hardware scenarios left untested:** login-restart retry/exhaustion/fallback,
 disabled-session recovery/re-enrollment and full shutdown/power-on behavior.
-The operator accepted these limitations for this experimental source release;
+I accepted these limitations for this experimental source release;
 they are recorded as publication waivers, never test passes. Sleep, hibernation
 or D3cold can erase the unlock. No long-duration, broad accuracy, other-GPU or
 GPU-power-loss persistence claim is made. Native safety guards remain intact.
