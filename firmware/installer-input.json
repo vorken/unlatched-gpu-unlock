@@ -1,0 +1,10 @@
+{
+  "filename": "NVIDIA-Linux-x86_64-610.43.03-no-compat32.run",
+  "url": "https://download.nvidia.com/XFree86/Linux-x86_64/610.43.03/NVIDIA-Linux-x86_64-610.43.03-no-compat32.run",
+  "sha256": "e084451db730a6df29d3d74f655749c4d236e3c945f7d94b5205e84318fe2f90",
+  "pin_scope": "Exact locally preserved official-URL input used to generate the hardware-tested assets; not a claim about a publisher signature",
+  "gsp_member": "firmware/gsp_ga10x.bin",
+  "license_member": "LICENSE",
+  "gsp_sha256": "572373620a37418f24dc16b5031c39338778c3257e48e8408de9a57291b24f3a",
+  "license_sha256": "c692fb14ad4f499c6aee1b9e144e6905148c420e6225b17cb2937366c1e507ad"
+}

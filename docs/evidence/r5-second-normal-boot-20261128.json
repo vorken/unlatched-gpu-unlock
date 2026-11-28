@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "candidate": "0.10.8 r5 reviewfix1",
+  "date": "2026-11-28",
+  "normal_automatic_boots_confirmed": 2,
+  "consecutive_automatic_renewals": 2,
+  "saved_pre_restart_ticket_consumed_in_next_boot": true,
+  "new_full_boot_and_native_sequence_advanced": true,
+  "consumed_ordinal": 1,
+  "production_raw_boot_proof_accepted": true,
+  "durable_registry_token": true,
+  "hive_flush_status": "0x00000000",
+  "engine_result": 0,
+  "selectors_after": [
+    "0x88888888",
+    "0x8"
+  ],
+  "paired_msi_restore": true,
+  "nvidia_problem_code": 0,
+  "fresh_monitor_healthy_in_supplied_viewer": true,
+  "login_window_observed": true,
+  "new_future_session_renewed": true,
+  "future_used": 0,
+  "future_remaining": 5,
+  "signed_driver_image_sha256": "f184669f0118fdb9c9d0822809feb6925a79d2986ab7b31cbeeb646592dcfa80",
+  "current_tensor_rate_measured_on_second_boot": false,
+  "mma_or_ultrabert_rerun_on_second_boot": false,
+  "performance_scope": "MMA/UltraBERT figures remain first-r5-boot measurements; this second boot adds raw proof/renewal/health only.",
+  "diagnostic_config_89c_after": "0x0000000c",
+  "diagnostic_89c_role": "unknown; not written or repaired",
+  "private_evidence_sha256": {
+    "second_boot_review": "b1d819f6e91659d84cdf66777cfac2de3e6666914f1000871070ca4d6b0dffd2",
+    "production_proof_review": "ca23f63afe77568acc28ca63f0695b93c5bff98d1d7b6b04a7c4889923bc3ba4"
+  },
+  "limits": [
+    "controlled normal restart only",
+    "not unexpected-restart retry/exhaustion",
+    "not manual refill or recovery",
+    "not idle/power-loss retention",
+    "not current measured throughput on the second boot"
+  ],
+  "privacy": "no private paths, user/device identities, ticket/session IDs or raw binary captures"
+}

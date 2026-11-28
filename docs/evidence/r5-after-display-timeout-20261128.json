@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "candidate": "0.10.8 r5 reviewfix1",
+  "event_scope": "operator-reported ordinary display timeout and normal return; actual system sleep/D3cold not established",
+  "same_second_r5_boot": true,
+  "pinned_mma_unlocked_ratio_gate_passed": true,
+  "mma_rates_tflops": {
+    "mma_f16f16f16_16_16_16": 66.0,
+    "mma_f16f16f32_16_16_16": 67.0,
+    "mma_bf16bf16f32_16_16_16": 65.2,
+    "mma_tf32tf32f32_16_16_8": 32.8,
+    "fma_fp32": 15.4,
+    "fma_fp64": 0.3
+  },
+  "saved_stock_tflops": {
+    "mma_f16f16f16_16_16_16": 84.2,
+    "mma_f16f16f32_16_16_16": 42.3,
+    "mma_bf16bf16f32_16_16_16": 42.3,
+    "mma_tf32tf32f32_16_16_8": 21.1,
+    "fma_fp32": 19.2,
+    "fma_fp64": 0.3
+  },
+  "unlocked_ratios": {
+    "mma_f16f16f32_16_16_16": 1.0151515151515151,
+    "mma_bf16bf16f32_16_16_16": 0.9878787878787879,
+    "mma_tf32tf32f32_16_16_8": 0.49696969696969695
+  },
+  "absolute_rates_lower_than_first_boot": true,
+  "cause_of_common_absolute_rate_reduction": "unestablished; accumulation control and scalar FP32 also lower",
+  "telemetry": {
+    "samples": 191,
+    "peak_temperature_c": 83.0,
+    "peak_power_w": 136.2,
+    "median_sm_mhz_at_utilization_ge_90": 1755.0,
+    "sampled_thermal_slowdown": false,
+    "scope": "whole process, not per-kernel windows; clocks/power observed only"
+  },
+  "production_watch_proof": {
+    "before": {
+      "valid": true,
+      "reason": "accepted proof unchanged; later idle telemetry is diagnostic",
+      "sequence": 28,
+      "total": 494,
+      "count": 64,
+      "dropped": 430
+    },
+    "after": {
+      "valid": true,
+      "reason": "accepted proof unchanged; later idle telemetry is diagnostic",
+      "sequence": 28,
+      "total": 494,
+      "count": 64,
+      "dropped": 430
+    }
+  },
+  "fresh_monitor_healthy_before_after": true,
+  "monitor_sample_advanced_during_test": true,
+  "nvidia_problem_code": 0,
+  "full_future_state_and_64_byte_journal_unchanged": true,
+  "future_used": 0,
+  "future_remaining": 5,
+  "driver_arming_task_power_clock_settings_changed": false,
+  "ultrabert_rerun": false,
+  "no_claim_of_sleep_or_gpu_power_loss_retention": true,
+  "private_evidence_sha256": {
+    "mma_result": "53aab67621d410285e2adb45dbd4196cee11ae14e5a85ff09055e6b74c81dcf5",
+    "evidence_seal": "cdb572312ba6af0350d85bce71eb7b5359d08c96c2d75925aad93dedd590e7e5"
+  }
+}

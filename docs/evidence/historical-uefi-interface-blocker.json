@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "scope": "Earlier captures of this same laptop in AMD-primary MSHybrid; historical preboot route, not a new UEFI test.",
+  "dates": [
+    "2026-10-25",
+    "2026-11-07"
+  ],
+  "gpu_endpoint_pci_io_published": false,
+  "nvidia_parent_bridge_pci_io_published": false,
+  "iommu_absence_established": false,
+  "firmware_iommu_software_active_flag": 1,
+  "firmware_analysis": "Exact PciBus static control flow skips GPU and parent bridge PCI I/O publication under the captured hybrid display policy; matching live private/public handle observations. This is static analysis correlated with snapshots, not an execution trace of the publication function.",
+  "root_buffer_maps_succeeded": 12,
+  "sampled_iommu_page_walks": 305,
+  "sampled_leaf_effective_read_write_permissions": 0,
+  "dma_limit": "Root Map success did not establish a device-authorized DMA path. Native per-device mapping additionally used IOMMU SetAttribute with the actual published handle. No successful GPU DMA/unlock was demonstrated by those captures.",
+  "november_same_boot_followup": "GPU was D0, root config/MMIO transport worked, endpoint and parent bridge handles stayed unpublished across five observations.",
+  "historical_firmware_fast_boot_saved_disabled": true,
+  "firmware_setting_scope": "Saved setting observed in the October capture only; not freshly re-read or changed.",
+  "why_windows_route_differs": "Windows enumerates the device and KMDF provides device-logical common buffers; it does not depend on the missing firmware GPU PCI I/O handle.",
+  "remaining_uefi_port_requirements": [
+    "Supported GPU-specific preboot DMA/permission ownership",
+    "Quiesce and release DMA before OS handoff",
+    "Validate unlock retention through Windows takeover/power transitions"
+  ],
+  "historical_private_report_sha256": {
+    "october_dma_permission_assessment": "9b42e43b84ee596d81a4b5b2e969a9361d328c16881913c9ad2a63df1386c2c2",
+    "november_dual_observation_findings": "396bd9fede3db7b395d9b60392b37915fb40e66406ec6f22f136625d156730a7"
+  },
+  "not_claimed": [
+    "IOMMU absent or disabled",
+    "Universal UEFI failure",
+    "UEFI compatibility now solved by Windows MSI repair",
+    "Any firmware/MUX change authorized or performed"
+  ]
+}

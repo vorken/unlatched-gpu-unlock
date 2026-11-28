@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "version": "0.10.8",
+  "revision": 5,
+  "state": "experimental source release prepared; not yet uploaded",
+  "publication_allowed": true,
+  "hardware_tests": {
+    "multiple_normal_boots": true,
+    "unexpected_restart_fallback": false,
+    "shutdown_timestamp_behavior": false,
+    "recovery_and_reenrollment": false,
+    "system_task_and_acl_deployment": true,
+    "five_attempt_budget": false,
+    "manual_replenishment": true,
+    "idle_post_ack_monitor": true,
+    "interactive_login_status": true
+  },
+  "sanitized_evidence": [
+    {
+      "path": "docs/evidence/measurements-20261127.json",
+      "sha256": "a4113e6b211fdfd90e045f3c2c2990b1913b6d38e5d3e511946b4ed31d2b98ec"
+    },
+    {
+      "path": "docs/evidence/automatic-boots-20261127.json",
+      "sha256": "6c156319732a3d9d72aee025646dc29881ac653987fd2c2720d892dffa032ef4"
+    },
+    {
+      "path": "docs/evidence/r5-first-boot-and-performance-20261128.json",
+      "sha256": "221e23d4964404c85260a60ea90dca8b938fe13fb2e3ad699bda06afe87a64e1"
+    },
+    {
+      "path": "docs/evidence/r5-second-normal-boot-20261128.json",
+      "sha256": "9484ef2379af798929aa542ce581ec1a06c3390afe1762d1883a7b6ce7852b50"
+    },
+    {
+      "path": "docs/evidence/r5-after-display-timeout-20261128.json",
+      "sha256": "bb2a4549eaa3dbad9480d741b58d13e87db600c6b3c3c251358ec21104885609"
+    },
+    {
+      "path": "docs/evidence/r5-regular-manual-refill-20261128.json",
+      "sha256": "303534001bf25c0ab2a92482594a3e347a01e4ddad0cbdeadcb30596611b58fd"
+    },
+    {
+      "path": "docs/evidence/tested-power-conditions-20261128.json",
+      "sha256": "43e373ba65344a444eaf99444d8b0b29a58dc7c8d994bb2dbe14e912e3aad9de"
+    },
+    {
+      "path": "docs/evidence/historical-uefi-interface-blocker.json",
+      "sha256": "a49187213e34250b9e052b3983a0064148369c2af116b68cb4230bb47b0b1cb8"
+    }
+  ],
+  "final_review_passed": true,
+  "rule": "Publication requires reviewed source/evidence and explicit operator approval. Only the four explicitly allowlisted publication-only hardware waivers are accepted; actual test flags stay factual and native guards are unchanged.",
+  "operator_revision": "r5-reviewfix1",
+  "review_revision": "r5-reviewfix1",
+  "historical_r3_progress": {
+    "automatic_boots_reviewed": 2,
+    "first_automatic_renewal": true,
+    "mma_r3_vs_stock": true,
+    "ultrabert_r3_vs_stock": true,
+    "normal_restart_shutdown_gate": true,
+    "independent_system_task_acl_capture": true,
+    "consecutive_automatic_renewals": 2,
+    "second_boot_mma_r3_vs_stock": true,
+    "monitor_disabled_after_diagnostic_overflow": true
+  },
+  "historical_r3_hardware_tests": {
+    "multiple_normal_boots": true,
+    "unexpected_restart_fallback": false,
+    "shutdown_timestamp_behavior": false,
+    "recovery_and_reenrollment": false,
+    "system_task_and_acl_deployment": false
+  },
+  "sanitized_evidence_scope": "Historical stock/r3; two exact consecutive normal r5 boot/renewal proofs, first-boot MMA/UltraBERT, later second-boot display-timeout MMA/healthy overflow watch, regular enabled/full-bank manual refill. No retry/exhaustion, disabled recovery or full shutdown claim.",
+  "observed_r5_progress": {
+    "normal_automatic_boots_reviewed": 2,
+    "normal_boot_and_renewal": true,
+    "mma_unlocked_before_between_after": true,
+    "ultrabert_full_protocol_runs": 2,
+    "saved_score_checks_per_run": 4,
+    "future_bank_preserved_during_workloads": true,
+    "system_task_capture_reviewed": true,
+    "protected_payload_acl_scope": "operator phase 06 traversal pass; objects not exported",
+    "login_window_observed": true,
+    "monitor_healthy_after_workloads": true,
+    "full_five_attempt_retry_exhaustion_proven": false,
+    "consecutive_automatic_renewals": 2,
+    "second_boot_current_rate_measured": true,
+    "idle_display_timeout_passed": true,
+    "diagnostic_overflow_accepted": true,
+    "after_timeout_absolute_rates_lower_cause_unestablished": true,
+    "regular_manual_refill_confirmed": true,
+    "manual_refill_disabled_resume_confirmed": false,
+    "manual_future_ticket_boot_consumption_confirmed": false
+  },
+  "publication_waivers": {
+    "unexpected_restart_fallback": {
+      "status": "waived_untested",
+      "operator_authorized": true,
+      "scope": "publication_only",
+      "not_tested": true,
+      "recorded_on": "2026-11-28",
+      "reason": "Operator explicitly waived step 4 login-restart retry/exhaustion/fallback as a publication requirement. Native retry guards remain unchanged; no hardware-test claim."
+    },
+    "five_attempt_budget": {
+      "status": "waived_untested",
+      "operator_authorized": true,
+      "scope": "publication_only",
+      "not_tested": true,
+      "recorded_on": "2026-11-28",
+      "reason": "Operator explicitly waived step 4 login-restart retry/exhaustion/fallback as a publication requirement. Native retry guards remain unchanged; no hardware-test claim."
+    },
+    "recovery_and_reenrollment": {
+      "status": "waived_untested",
+      "operator_authorized": true,
+      "scope": "publication_only",
+      "not_tested": true,
+      "recorded_on": "2026-11-28",
+      "reason": "Operator accepted the completed tests as sufficient for this experimental source publication and removed the remaining recovery/re-enrollment test requirement, including disabled-session resume. Those hardware paths remain untested."
+    },
+    "shutdown_timestamp_behavior": {
+      "status": "waived_untested",
+      "operator_authorized": true,
+      "scope": "publication_only",
+      "not_tested": true,
+      "recorded_on": "2026-11-28",
+      "reason": "Operator accepted the completed tests as sufficient for this experimental source publication and removed the remaining full shutdown/full-boot test requirement. Policy 4 has no ShutdownTime admission gate; this hardware scenario remains untested."
+    }
+  },
+  "hardware_test_scopes": {
+    "manual_replenishment": "Regular enabled-session full-bank replacement passed. Disabled-session resume remains untested and is waived only as a publication requirement under recovery_and_reenrollment."
+  },
+  "release_scope": "Source-only experimental release for the single documented laptop/configuration; not a production-signed driver or general hardware compatibility claim.",
+  "publication_authorization": {
+    "operator_approved_source_readiness": true,
+    "recorded_on": "2026-11-28",
+    "scope": "experimental source release preparation/readiness",
+    "remote_publication_performed": false
+  },
+  "final_review_completed_on": "2026-11-28",
+  "final_review_scope": "Source/evidence/privacy/licences/credits/contact/unsigned archive and index review; focused publication tool/models rechecked. Native validation carried by exact hash. Untested hardware cases explicitly waived only for publication. Documentation follow-up adds read-only current power conditions and hash-bound historical UEFI interface/DMA explanation; no hardware-test pass flag changes.",
+  "tested_conditions_document": "docs/TESTED-CONDITIONS.md"
+}

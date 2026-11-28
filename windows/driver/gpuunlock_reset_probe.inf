@@ -1,0 +1,48 @@
+; Modified for Unlatched, 2026-11-28: r5 reviewfix1 source preparation; original notices retained.
+; SPDX-License-Identifier: GPL-2.0-only
+; Separate one-shot reset/restoration probe. The same ExtensionId and higher version
+; replace the observer, avoiding an additional coinstalled filter layer.
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={b98c69bf-3e43-4a8b-b5cf-80748e79288f}
+Provider=%Provider%
+DriverVer=11/24/2026,0.8.1.0
+CatalogFile=gpuunlock_reset_probe.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64.10.0...26100
+[Models.NTamd64.10.0...26100]
+%Description%=ResetProbe,PCI\VEN_10DE&DEV_249C&SUBSYS_11141D05&REV_A1
+[DestinationDirs]
+DriverCopy=13
+[SourceDisksNames]
+1=%Disk%,,,
+[SourceDisksFiles]
+gpuunlock_reset_probe.sys=1
+[ResetProbe.NT]
+CopyFiles=DriverCopy
+[DriverCopy]
+gpuunlock_reset_probe.sys
+[ResetProbe.NT.Services]
+AddService=GpuUnlockResetProbe,0,Service
+[Service]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\gpuunlock_reset_probe.sys
+[ResetProbe.NT.Filters]
+AddFilter=GpuUnlockResetProbe,0,LowerFilter
+[LowerFilter]
+FilterPosition=Lower
+[ResetProbe.NT.Wdf]
+KmdfService=GpuUnlockResetProbe,WdfSection
+[WdfSection]
+KmdfLibraryVersion=1.35
+[Strings]
+Provider="GPU Unlock offline development"
+Description="GPU reset and restoration probe (no firmware or DMA buffers)"
+Disk="Offline reset development files"

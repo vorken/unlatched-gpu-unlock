@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "candidate": "0.10.8 r5 reviewfix1",
+  "measurement_date": "2026-11-28",
+  "stock_reference_date": "2026-11-27",
+  "machine_scope": "one XMG CORE 15/TongFang GM5ZN8W, Ryzen 9 5900HX, RTX 3080 Laptop; AMD/NVIDIA hybrid MUX, internal AMD panel and two NVIDIA external displays",
+  "normal_automatic_boots_confirmed": 1,
+  "durable_registry_spend_before_gpu_access": true,
+  "engine_result": 0,
+  "selectors_after": {
+    "SS0": "88888888",
+    "SS1": "8"
+  },
+  "paired_msi_restore": true,
+  "nvidia_problem_code": 0,
+  "automatic_renewal_to_five_future_attempts": true,
+  "complete_future_state_and_journal_unchanged_during_workloads": true,
+  "current_tensor_rates_measured_separately_from_viewer": true,
+  "mma_rates_tflops": {
+    "stock": {
+      "mma_f16f16f16_16_16_16": 84.2,
+      "mma_f16f16f32_16_16_16": 42.3,
+      "mma_bf16bf16f32_16_16_16": 42.3,
+      "mma_tf32tf32f32_16_16_8": 21.1,
+      "fma_fp32": 19.2,
+      "fma_fp64": 0.3
+    },
+    "r5_before": {
+      "mma_f16f16f16_16_16_16": 83.8,
+      "mma_f16f16f32_16_16_16": 84.2,
+      "mma_bf16bf16f32_16_16_16": 84.1,
+      "mma_tf32tf32f32_16_16_8": 41.1,
+      "fma_fp32": 19.1,
+      "fma_fp64": 0.3
+    },
+    "r5_between": {
+      "mma_f16f16f16_16_16_16": 83.1,
+      "mma_f16f16f32_16_16_16": 83.1,
+      "mma_bf16bf16f32_16_16_16": 81.2,
+      "mma_tf32tf32f32_16_16_8": 41.5,
+      "fma_fp32": 18.6,
+      "fma_fp64": 0.3
+    },
+    "r5_after": {
+      "mma_f16f16f16_16_16_16": 82.7,
+      "mma_f16f16f32_16_16_16": 83.2,
+      "mma_bf16bf16f32_16_16_16": 83.2,
+      "mma_tf32tf32f32_16_16_8": 41.6,
+      "fma_fp32": 18.8,
+      "fma_fp64": 0.3
+    }
+  },
+  "ultrabert": {
+    "selected_checkpoint": "private UltraBERT-150M epoch-5 student trained on Haiku labels",
+    "weights_inputs_settings_versions_exactly_matched": true,
+    "timed_scope": "warm inference; tokenization/loading/I/O excluded",
+    "autocast": "BF16",
+    "attention": "FlashAttention 2",
+    "training_executed": false,
+    "training_speedup_measured": false,
+    "stock_passes_per_shape": 3,
+    "r5_complete_runs": 2,
+    "r5_passes_per_shape": 6,
+    "summary_rule": "median of all six r5 passes; first and repeat medians retained; no run discarded",
+    "repeat_reason": "first run had substantial 2K/8K timing variation",
+    "saved_score_checks_per_run": 4,
+    "saved_scores_match_exactly_each_run": true,
+    "checkpoint_and_source_unchanged": true,
+    "rates": [
+      {
+        "batch": 1,
+        "tokens_per_filing": 2048,
+        "stock_tokens_per_second": 39375.77098067336,
+        "r5_tokens_per_second": 38449.89865312412,
+        "r5_first_run_median": 36590.71492741729,
+        "r5_repeat_run_median": 38567.35823011875,
+        "gain_percent": -2.3513757432297333,
+        "stock_three_pass_spread_percent": 2.535552861825452,
+        "r5_three_pass_spread_percent": 24.605091052579958,
+        "repeat_three_pass_spread_percent": 1.866169260588537,
+        "all_six_pass_spread_percent": 23.415350989356817,
+        "r5_stock_ranges_overlap": true
+      },
+      {
+        "batch": 4,
+        "tokens_per_filing": 2048,
+        "stock_tokens_per_second": 55413.691754578926,
+        "r5_tokens_per_second": 64972.833356865536,
+        "r5_first_run_median": 64180.256266631855,
+        "r5_repeat_run_median": 65994.71607248591,
+        "gain_percent": 17.250504883563767,
+        "stock_three_pass_spread_percent": 1.775252166444943,
+        "r5_three_pass_spread_percent": 2.8378928642154513,
+        "repeat_three_pass_spread_percent": 2.742748982584181,
+        "all_six_pass_spread_percent": 3.8364092482706904,
+        "r5_stock_ranges_overlap": false
+      },
+      {
+        "batch": 1,
+        "tokens_per_filing": 8192,
+        "stock_tokens_per_second": 43774.5152915591,
+        "r5_tokens_per_second": 52517.95083232965,
+        "r5_first_run_median": 51009.431950316044,
+        "r5_repeat_run_median": 54585.18557263838,
+        "gain_percent": 19.973803210692576,
+        "stock_three_pass_spread_percent": 1.4150807151273956,
+        "r5_three_pass_spread_percent": 19.05245053347099,
+        "repeat_three_pass_spread_percent": 4.008959853352047,
+        "all_six_pass_spread_percent": 23.429708141601033,
+        "r5_stock_ranges_overlap": true
+      },
+      {
+        "batch": 1,
+        "tokens_per_filing": 16384,
+        "stock_tokens_per_second": 36507.00348893264,
+        "r5_tokens_per_second": 47185.193913941024,
+        "r5_first_run_median": 46052.7554776972,
+        "r5_repeat_run_median": 47385.93565530366,
+        "gain_percent": 29.249703904746795,
+        "stock_three_pass_spread_percent": 1.0707722394840535,
+        "r5_three_pass_spread_percent": 7.233586634670289,
+        "repeat_three_pass_spread_percent": 1.7408876586501236,
+        "all_six_pass_spread_percent": 7.884131799281088,
+        "r5_stock_ranges_overlap": false
+      },
+      {
+        "batch": 1,
+        "tokens_per_filing": 32768,
+        "stock_tokens_per_second": 26741.112199481824,
+        "r5_tokens_per_second": 36312.16987942271,
+        "r5_first_run_median": 36262.894475729,
+        "r5_repeat_run_median": 36914.402925755254,
+        "gain_percent": 35.79154677091685,
+        "stock_three_pass_spread_percent": 1.744045398365022,
+        "r5_three_pass_spread_percent": 1.2180481596490178,
+        "repeat_three_pass_spread_percent": 3.7596109076408997,
+        "all_six_pass_spread_percent": 3.821963610259662,
+        "r5_stock_ranges_overlap": false
+      }
+    ],
+    "peak_temperature_c_per_run": [
+      86.0,
+      86.0
+    ],
+    "sampled_thermal_slowdown": false
+  },
+  "login_window_observed": true,
+  "fresh_monitor_healthy_after_workloads": true,
+  "system_task_evidence": {
+    "saved_xml_actions_principals_triggers_reviewed": true,
+    "saved_task_security_descriptors_reviewed": true,
+    "manual_refill_has_no_triggers": true,
+    "protected_payload_hash_acl_traversal": "operator pinned phase 06 reported passed; actual ACL objects not exported"
+  },
+  "limitations": [
+    "one r5 normal boot only",
+    "no r5 retry/exhaustion/manual-refill/recovery test yet",
+    "no training-speed claim",
+    "clocks observed, not locked; different-day saved stock, not interleaved A-B-A",
+    "not general accuracy or long-duration stability",
+    "not complete filing pipeline speed",
+    "not sleep/hibernate/D3cold unlock retention"
+  ],
+  "private_evidence_sha256": {
+    "performance_result": "cbf4c5f1d7dbb0b65743f913863635d8ca7d8e075f1f35c44533028007e8d093",
+    "performance_seal": "5b4d51984750a869474385c411c2d02339de9d2feff146c0d2b40386bdfbbacd",
+    "boot_review": "4e031141e8173e9babe59a4f9c7ef3288c4325af345021f960e32554c2c54d0f",
+    "task_capture_review": "92d9197570c23b09a7575b67b572362812066762b436c116db2a23455ee68877"
+  },
+  "privacy": "no user/computer names, private paths, GPU UUID, complete device instance, ticket IDs, raw records, model weights or filing data"
+}

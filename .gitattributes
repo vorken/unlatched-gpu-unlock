@@ -1,0 +1,5 @@
+* text=auto
+*.ps1 text eol=crlf
+*.c text eol=crlf
+*.h text eol=crlf
+*.bin binary

@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "test_date": "2026-11-27",
+  "candidate": "0.10.8 r3, operatorfix1",
+  "hardware": {
+    "model": "XMG CORE 15 / TongFang GM5ZN8W",
+    "gpu": "RTX 3080 Laptop GA104",
+    "device": "10de:249c",
+    "subsystem": "11141d05",
+    "revision": "A1",
+    "os": "Windows 11 26200",
+    "nvidia_driver": "617.42",
+    "vbs": true,
+    "hvci": true
+  },
+  "mma": {
+    "source": "https://github.com/KohakuBlueleaf/mmapeak",
+    "commit": "cb43e95423be799eeb038cce0dfca1ba1c5572a8",
+    "executable_sha256": "398c2dcd2107155f06812c78dc6cd03ef206653d417985eca2955258e77df5a1",
+    "seconds_per_repeat": 1,
+    "repeats": 3,
+    "seed": 12345,
+    "rates_tflops": {
+      "stock": {
+        "mma_f16f16f16_16_16_16": 84.2,
+        "mma_f16f16f32_16_16_16": 42.3,
+        "mma_bf16bf16f32_16_16_16": 42.3,
+        "mma_tf32tf32f32_16_16_8": 21.1,
+        "fma_fp32": 19.2,
+        "fma_fp64": 0.3
+      },
+      "r3_before": {
+        "mma_f16f16f16_16_16_16": 84.9,
+        "mma_f16f16f32_16_16_16": 84.2,
+        "mma_bf16bf16f32_16_16_16": 84.2,
+        "mma_tf32tf32f32_16_16_8": 42.0,
+        "fma_fp32": 19.1,
+        "fma_fp64": 0.3
+      },
+      "r3_after": {
+        "mma_f16f16f16_16_16_16": 84.0,
+        "mma_f16f16f32_16_16_16": 84.0,
+        "mma_bf16bf16f32_16_16_16": 84.0,
+        "mma_tf32tf32f32_16_16_8": 42.0,
+        "fma_fp32": 18.8,
+        "fma_fp64": 0.3
+      },
+      "r3_second_boot": {
+        "mma_f16f16f16_16_16_16": 84.9,
+        "mma_f16f16f32_16_16_16": 84.2,
+        "mma_bf16bf16f32_16_16_16": 84.1,
+        "mma_tf32tf32f32_16_16_8": 42.0,
+        "fma_fp32": 19.1,
+        "fma_fp64": 0.3
+      }
+    }
+  },
+  "ultrabert": {
+    "base_model": "https://huggingface.co/dmis-lab/UltraBERT-150M",
+    "student": "Private Haiku-supervised selected epoch-5 student",
+    "parameter_count": 151081857,
+    "parameters": "float32",
+    "autocast": "bfloat16",
+    "attention": "flash_attention_2",
+    "compile": false,
+    "timing": "warm inference, median of three pass medians; five samples per case/pass",
+    "versions": {
+      "torch": "2.11.0+cu126",
+      "transformers": "5.22.1",
+      "flash-attn": "2.8.3.post2",
+      "numpy": "2.2.6",
+      "polars": "1.40.1"
+    },
+    "scores_checked": 4,
+    "saved_scores_max_absolute_difference": 0.0,
+    "checkpoint_source_and_token_inputs_matched": true,
+    "cases": [
+      {
+        "batch": 1,
+        "tokens_per_filing": 2048,
+        "stock_tokens_per_second": 39375.77098067336,
+        "r3_tokens_per_second": 39399.526590058056,
+        "r3_over_stock": 1.000603305250743,
+        "throughput_gain_percent": 0.06033052507430359,
+        "stock_three_pass_spread_percent": 2.535552861825452,
+        "r3_three_pass_spread_percent": 1.345682261367089,
+        "three_pass_ranges_overlap": true
+      },
+      {
+        "batch": 4,
+        "tokens_per_filing": 2048,
+        "stock_tokens_per_second": 55413.691754578926,
+        "r3_tokens_per_second": 66315.79416036126,
+        "r3_over_stock": 1.1967402290045306,
+        "throughput_gain_percent": 19.67402290045306,
+        "stock_three_pass_spread_percent": 1.775252166444943,
+        "r3_three_pass_spread_percent": 1.2521243205766568,
+        "three_pass_ranges_overlap": false
+      },
+      {
+        "batch": 1,
+        "tokens_per_filing": 8192,
+        "stock_tokens_per_second": 43774.5152915591,
+        "r3_tokens_per_second": 54291.24149463288,
+        "r3_over_stock": 1.2402476905347182,
+        "throughput_gain_percent": 24.024769053471818,
+        "stock_three_pass_spread_percent": 1.4150807151273956,
+        "r3_three_pass_spread_percent": 1.7424267516223315,
+        "three_pass_ranges_overlap": false
+      },
+      {
+        "batch": 1,
+        "tokens_per_filing": 16384,
+        "stock_tokens_per_second": 36507.00348893264,
+        "r3_tokens_per_second": 47656.25136345957,
+        "r3_over_stock": 1.3054002467747565,
+        "throughput_gain_percent": 30.540024677475653,
+        "stock_three_pass_spread_percent": 1.0707722394840535,
+        "r3_three_pass_spread_percent": 1.557533426114249,
+        "three_pass_ranges_overlap": false
+      },
+      {
+        "batch": 1,
+        "tokens_per_filing": 32768,
+        "stock_tokens_per_second": 26741.112199481824,
+        "r3_tokens_per_second": 36759.72781557653,
+        "r3_over_stock": 1.3746521663481461,
+        "throughput_gain_percent": 37.46521663481461,
+        "stock_three_pass_spread_percent": 1.744045398365022,
+        "r3_three_pass_spread_percent": 1.4806345704674495,
+        "three_pass_ranges_overlap": false
+      }
+    ]
+  },
+  "observed_boots": {
+    "normal_automatic_boots_reviewed": 2,
+    "first_boot_engine_msi_nvidia_success": true,
+    "first_boot_acknowledgment_and_renewal": true,
+    "normal_restart_shutdown_stamp_admitted": true,
+    "unexpected_restart_fallback_tested": false,
+    "recovery_reenrollment_tested": false,
+    "consecutive_automatic_renewals": 2,
+    "second_boot_engine_msi_nvidia_success": true,
+    "second_boot_acknowledgment_and_renewal": true
+  },
+  "telemetry": {
+    "stock": {
+      "samples": 165,
+      "peak_temperature_c": 87.0,
+      "peak_power_w": 140.06,
+      "median_sm_mhz_at_gpu_utilization_ge_90": 1650.0,
+      "thermal_slowdown_observed": false,
+      "scope": "Whole-process samples, not precise per-kernel windows"
+    },
+    "r3": {
+      "samples": 131,
+      "peak_temperature_c": 86.0,
+      "peak_power_w": 140.69,
+      "median_sm_mhz_at_gpu_utilization_ge_90": 1470.0,
+      "thermal_slowdown_observed": false,
+      "scope": "Whole-process samples, not precise per-kernel windows"
+    }
+  },
+  "limits": [
+    "Same-day stock then r3 runs, not interleaved repeated A-B-A; clocks and power were observed, not locked.",
+    "Warm model inference only: tokenizer, checkpoint loading and filing I/O are outside timed batches.",
+    "Four saved scores and finite/repeat checks do not establish general accuracy or long-duration stability."
+  ],
+  "private_evidence_integrity": {
+    "r3_comparison_json_sha256": "8415a9351f6c3d9931789d45e731c854d1fbb4756f363e551082f988da752cf6",
+    "first_auto_review_json_sha256": "c5a5262fa579b28035e52f0b1a808f39ec154726375368c5dae1af86b54e0667"
+  },
+  "distribution": "Measured summaries only; no firmware, binary, private paths/identities, model weights, token IDs or filing data"
+}

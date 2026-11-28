@@ -1,0 +1,61 @@
+; SPDX-License-Identifier: GPL-2.0-only
+; Offline-only, unsigned extension package: no installer, not deployed.
+; Device-specific lower filter; never a Display class LowerFilters key.
+; The filter is inert unless Parameters\Mode selects a stage (3 cold admission only; 1/2 retired).
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={b98c69bf-3e43-4a8b-b5cf-80748e79288f}
+Provider=%Provider%
+DriverVer=11/24/2026,0.9.2.0
+CatalogFile=gpuunlock_pnp.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64.10.0...26100
+
+[Models.NTamd64.10.0...26100]
+%Description%=GpuExtension,PCI\VEN_10DE&DEV_249C&SUBSYS_11141D05&REV_A1
+
+[DestinationDirs]
+DriverCopy=13
+
+[SourceDisksNames]
+1=%Disk%,,,
+
+[SourceDisksFiles]
+gpuunlock_pnp.sys=1
+
+[GpuExtension.NT]
+CopyFiles=DriverCopy
+
+[DriverCopy]
+gpuunlock_pnp.sys
+
+[GpuExtension.NT.Services]
+AddService=GpuUnlockPnp,0,Service
+
+[Service]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\gpuunlock_pnp.sys
+
+[GpuExtension.NT.Filters]
+AddFilter=GpuUnlockPnp,0,LowerFilter
+
+[LowerFilter]
+FilterPosition=Lower
+
+[GpuExtension.NT.Wdf]
+KmdfService=GpuUnlockPnp,WdfSection
+
+[WdfSection]
+KmdfLibraryVersion=1.35
+
+[Strings]
+Provider="GPU Unlock offline development"
+Description="GPU Unlock PnP cold-start component (inert unless a mode is selected)"
+Disk="Offline development files"

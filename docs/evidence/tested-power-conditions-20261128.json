@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "sampled_utc": "2026-11-28T20:25:04.213219+00:00",
+  "sample_type": "current read-only powercfg/registry inspection requested by operator; no settings changed",
+  "hibernate_enabled": false,
+  "hibernate_enabled_registry": 0,
+  "hiberfil_present": false,
+  "fast_startup_available": false,
+  "fast_startup_effectively_disabled": true,
+  "hiberboot_saved_preference_registry": 1,
+  "fast_startup_reason": "Hibernation disabled and no hiberfil.sys; saved HiberbootEnabled=1 is not proof of active hybrid boot.",
+  "power_plan": "High performance",
+  "sleep_after_seconds_ac": 0,
+  "sleep_after_seconds_dc": 0,
+  "hibernate_after_seconds_ac": 0,
+  "hibernate_after_seconds_dc": 0,
+  "zero_timeout_means": "Never",
+  "hybrid_sleep_enabled_ac": false,
+  "hybrid_sleep_enabled_dc": false,
+  "wake_timers_enabled_ac": false,
+  "wake_timers_enabled_dc": false,
+  "standby_states_reported_unavailable": [
+    "S1",
+    "S2",
+    "S3",
+    "S0 Low Power Idle"
+  ],
+  "display_timeout_seconds_ac": 600,
+  "display_timeout_seconds_dc": 600,
+  "scope_limits": [
+    "Current inspected setup; not a new sleep/resume test.",
+    "System sleep disabled/unavailable does not prove idle GPU D3cold is impossible.",
+    "Historical firmware settings are not a fresh UEFI read."
+  ],
+  "raw_power_evidence_sha256": {
+    "power-registry.json": "f791834a29cedf95c697407b62dff925492a80d92e2674dcace751df954457fd",
+    "power-available.txt": "63970a195fa23b66525d4ebf9079dc308c2c222491df5480dca55c252aa6da27",
+    "power-sleep.txt": "1529ad62ebb480d96804432c83bbe6e61261b3ed1564b51f270cb4689bf9efdd",
+    "power-display.txt": "adf43ce47a5c87ff4123b7ae9b8c871668312ea98e1a2e6abdca1dd59ecbcc91"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "test_date": "2026-11-27",
+  "candidate": "0.10.8 r3/operatorfix1",
+  "consecutive_normal_automatic_boots_reviewed": 2,
+  "consecutive_automatic_renewals": 2,
+  "raw_production_pairing_checks_passed": true,
+  "ticket_chain_continuity_verified": true,
+  "startup_sequences": [
+    17,
+    18
+  ],
+  "engine_results": [
+    0,
+    0
+  ],
+  "token_stores": [
+    "registry hive flush",
+    "registry hive flush"
+  ],
+  "marker_fallback_used": false,
+  "msi_restoration_verified_both": true,
+  "nvidia_problem_codes": [
+    0,
+    0
+  ],
+  "operator_display_statuses": [
+    "Normal",
+    "Normal"
+  ],
+  "normal_restart_shutdown_admission_verified_both": true,
+  "second_boot_previous_ticket_age_seconds": 2557,
+  "signed_image_sha256": "c17d6ae918c6f8d426dab22a753e092e7ca01366fc5f9a23704f03b7c8a2bb2f",
+  "second_boot_mma": {
+    "mma_f16f16f16_16_16_16": 84.9,
+    "mma_f16f16f32_16_16_16": 84.2,
+    "mma_bf16bf16f32_16_16_16": 84.1,
+    "mma_tf32tf32f32_16_16_8": 42.0,
+    "fma_fp32": 19.1,
+    "fma_fp64": 0.3
+  },
+  "second_boot_mma_future_ticket_unchanged": true,
+  "unexpected_restart_fallback_tested": false,
+  "recovery_reenrollment_tested": false,
+  "independent_system_task_acl_capture_complete": false,
+  "diagnostic_0x89c_final_values": [
+    8,
+    7
+  ],
+  "diagnostic_0x89c_interpretation": "Varies across resets; meaning unestablished, no write/repair proposed",
+  "private_evidence_integrity": {
+    "second_boot_review_sha256": "f8822c8aebfc59c2ae5410e90e377f899a96461c4f5b764e803caf966d99ceff",
+    "second_boot_mma_sha256": "e622d4d36c5deb25273cb3031e581d4a5972e6e32e29d9d724c6f2ea0d2535c3"
+  }
+}

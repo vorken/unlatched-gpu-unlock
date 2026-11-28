@@ -1,0 +1,14 @@
+{
+  "origin": "GPU-Unlock-windows-unlock-attempt-0104/build/unlock-attempt-0104-run/collect-20261126-230409-553",
+  "scope": "Read-only replay of saved hardware evidence; no driver or GPU access",
+  "files": {
+    "cold-engine-0104.bin": {
+      "bytes": 104,
+      "sha256": "14d4b6d96ef73250985ea542802520dc3ec438a0a031dc82c30fdfa2a29a01ab"
+    },
+    "unlock-allocation-failed-0104.bin": {
+      "bytes": 5068,
+      "sha256": "ca1e23c2942b7b21c8ba4628f184b72b5dda3e8c9dbb1564bc3d39e9a99317b9"
+    }
+  }
+}

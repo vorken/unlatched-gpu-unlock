@@ -1,0 +1,48 @@
+; Modified for Unlatched, 2026-11-28: r5 reviewfix1 source preparation; original notices retained.
+; SPDX-License-Identifier: GPL-2.0-only
+; Offline unsigned observer. Same extension ID as the experiment it replaces;
+; separate service/image, no mode can select reset, DMA ownership or unlock.
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={b98c69bf-3e43-4a8b-b5cf-80748e79288f}
+Provider=%Provider%
+DriverVer=11/24/2026,0.5.0.0
+CatalogFile=gpuunlock_observer.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64.10.0...26100
+[Models.NTamd64.10.0...26100]
+%Description%=Observer,PCI\VEN_10DE&DEV_249C&SUBSYS_11141D05&REV_A1
+[DestinationDirs]
+DriverCopy=13
+[SourceDisksNames]
+1=%Disk%,,,
+[SourceDisksFiles]
+gpuunlock_observer.sys=1
+[Observer.NT]
+CopyFiles=DriverCopy
+[DriverCopy]
+gpuunlock_observer.sys
+[Observer.NT.Services]
+AddService=GpuUnlockObserver,0,Service
+[Service]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\gpuunlock_observer.sys
+[Observer.NT.Filters]
+AddFilter=GpuUnlockObserver,0,LowerFilter
+[LowerFilter]
+FilterPosition=Lower
+[Observer.NT.Wdf]
+KmdfService=GpuUnlockObserver,WdfSection
+[WdfSection]
+KmdfLibraryVersion=1.35
+[Strings]
+Provider="GPU Unlock offline development"
+Description="GPU startup observer (no reset or DMA adapter)"
+Disk="Offline observer development files"
