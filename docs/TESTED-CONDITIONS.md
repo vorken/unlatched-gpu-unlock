@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 <!-- Modified for Unlatched, 2026-11-28: measured power conditions and historical UEFI interface blocker. -->
-# Tested conditions and why this uses a Windows filter
+# Windows tested conditions
+
+This page describes the historical Windows-driver test configuration, including test signing on. The separate [UEFI configuration](../uefi/README.md) used test signing off and no experimental Windows filter. Neither component's conditions or tests validate the other.
 
 The evidence is from one XMG CORE 15 / TongFang GM5ZN8W with Ryzen 9 5900HX,
 RTX 3080 Laptop GA104 and an AMD/NVIDIA hybrid MUX configuration. AMD owns the
@@ -62,6 +64,10 @@ handle or automatically solve preboot DMA authorization.
 A UEFI-only implementation could avoid loading this custom Windows driver,
 but it remains a separate port requiring a valid preboot DMA path and proven
 handoff/retention. Keeping Secure Boot enabled also requires a trusted EFI
-execution chain. This release supplies no UEFI implementation and changes no
-firmware/MUX setting. See [historical evidence](evidence/historical-uefi-interface-blocker.json)
+execution chain. That earlier Windows release supplied no UEFI implementation
+and changed no firmware/MUX setting. See [historical evidence](evidence/historical-uefi-interface-blocker.json)
 and [UEFI's PCI protocol definitions](https://uefi.org/specs/UEFI/2.10/14_Protocols_PCI_Bus_Support.html).
+
+## Later UEFI integration
+
+The UEFI blocker discussion above describes the earlier investigation. On 30 November I validated the narrowly pinned native transport and internal route described in [UR4-r3](../uefi/README.md). I retain the older evidence as historical context, not as a claim that no UEFI implementation now exists.

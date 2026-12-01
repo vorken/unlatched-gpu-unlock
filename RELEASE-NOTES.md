@@ -1,50 +1,54 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<!-- Modified for Unlatched, 2026-11-28: experimental source release and explicit publication waivers. -->
-# 0.10.8 r5 reviewfix1 — experimental Windows source release
+# Windows r5 reviewfix1 + UEFI UR4-r3 — experimental source update
 
-Zagitta's tensor-rate unlock now runs in a Windows KMDF lower filter before
-NVIDIA starts. The Windows integration keeps DMA buffers framework-owned and
-restores guarded same-start MSI configuration after function-level reset.
-The engine, DMA path, cold Fill and reset/MSI handoff retain the proven path.
+1 December 2026
 
-r5 adds a durably counted bank of five eligible attempt boots, spent at the
-original Fill before GPU access. Healthy confirmed boots replenish five future
-attempts. A protected no-trigger SYSTEM task permits explicit manual refill;
-the monitor retains accepted proof across diagnostic overflow and rejects a
-matching release. An optional least-privilege status window appears three
-minutes after login and reports boot proof/sampled health, not current rate.
+I added the native UEFI integration alongside the existing Windows KMDF path
+in `vorken/unlatched-gpu-unlock`. I rewrote the project overview and descriptions
+around both components, with [Windows](windows/README.md) and
+[UEFI](uefi/README.md) landing pages. I left the driver, engine, native transport,
+controller and build algorithms unchanged from the reviewed source snapshot.
 
-On the documented RTX 3080 Laptop/AMD hybrid MUX system, two consecutive normal
-r5 boots and renewals passed. First-boot MMA measured about 83–84 TFLOPS for
-FP16/BF16-to-FP32 versus 42.3 stock, and about 41 TFLOPS TF32 versus 21.1.
-Selected UltraBERT warm inference improved +17.3% at 4x2K, +20.0% at 1x8K,
-+29.2% at 1x16K and +35.8% at 1x32K; 1x2K showed no clear gain. Both complete
-runs are retained; four saved scores match exactly in each. No training gain
-is claimed. See [results and protocol limits](docs/RESULTS.md).
+**The engine and unlock technique are Zagitta's.** I retained the Windows port,
+UEFI base/lineage and TianoCore credits and original notices, and describe my
+own integration work separately. See [credits](CREDITS.md) and
+[provenance](PROVENANCE.json).
 
-Ordinary display timeout retained unlocked MMA ratios and healthy monitoring
-through 430 dropped diagnostic entries. Later absolute rates and controls were
-lower; the cause is unknown. Regular manual replacement of an already-full,
-enabled future bank passed. SYSTEM task/security and actual login-window
-checks are documented with their distinct capture/operator-report scopes.
+## UEFI reference source
 
-The operator accepted **untested** retry/exhaustion/fallback, disabled-session
-recovery/re-enrollment and full shutdown/full-boot behavior for this experimental
-source release. These are publication waivers, not test passes. Native safety
-guards and recovery instructions remain intact. Sleep/hibernation/D3cold can
-erase the unlock. No broad hardware, general accuracy, long-duration stability
-or complete application-pipeline claim is made.
+UR4-r3 includes the narrowly pinned native root-bridge/IOMMU transport,
+below-512-page mappings (511 maximum), current-boot proof, seven-attempt bank,
+BootNext dispatcher and protected Windows healthy acknowledgement. I observed
+normal internal boot without USB/F7, connected external displays, one retry
+admission, engine/cleanup success and renewal. The public profile is synthetic
+and deliberately not enrolled; I have not hardware-tested a general installer.
 
-This is source only and builds unsigned local packages. The tested delivery
-used test signing enabled and Secure Boot disabled; this release neither
-removes those Windows signing requirements nor includes a UEFI implementation.
-The tested setup has hibernation disabled, system standby unavailable and
-sleep/hibernate timers set to Never. Fast Startup is unavailable because
-hibernation is disabled; its stored preference remains on. Display timeout is
-ten minutes. Earlier UEFI attempts lacked the firmware GPU/bridge PCI I/O
-interfaces and a demonstrated device-authorized DMA path, not an IOMMU itself.
-See [tested conditions](docs/TESTED-CONDITIONS.md).
+Short UEFI MMA measured 84.2/84.2/42.1 TFLOPS for FP16→FP32/BF16→FP32/TF32.
+Two selected UltraBERT inference runs reproduced larger-context gains and four
+saved scores exactly per run. I retained the noisy 1 × 2K regression, lower
+post-load rates, 87°C peaks and thermal flags. See [UEFI results](uefi/docs/RESULTS.md).
 
-No firmware, NVIDIA packages, signed binaries, keys/certificates, symbols,
-private raw captures, weights or datasets are distributed.
-Zagitta leads [credits](CREDITS.md); inherited licences/notices are preserved.
+## Known overnight failure
+
+On 1 December, an unlocked private-profile boot developed a graphics deadlock,
+then an NVIDIA engine timeout and fatal `0x116 VIDEO_TDR_FAILURE` after about
+10 hours 36 minutes. All screens stayed black. The trigger and any contribution
+from the unlocked state remain unresolved. The next boot's EFI proof/healthy
+renewal passed; that does not establish a fix. I disclose the failure in
+[known issues](uefi/docs/KNOWN-ISSUES.md) and sanitized evidence, with no raw dumps.
+
+All-seven exhaustion, many consecutive cycles, general recovery, GPU power-loss
+persistence and broad accuracy remain unproven. I did not convert Windows
+publication waivers into UEFI passes or waive this observed failure.
+
+## Windows component and distribution
+
+The Windows component remains 0.10.8 r5 reviewfix1. Its two normal boot/renewal
+results, bounded five-attempt policy, numerical/performance evidence and explicit
+untested limitations remain separately documented in the
+[Windows release notes](windows/RELEASE-NOTES.md).
+
+This update distributes source and reviewed small test fixtures only. I exclude
+EFI/SYS payloads, firmware, private deployment identities, keys, raw dumps,
+weights and datasets. The exact BIOS comparison arrays are generated locally.
+The existing A15 gate rejects A17; I provide no A17 firmware adaptation.

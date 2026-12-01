@@ -1,0 +1,212 @@
+{
+  "scope": "One private exact-profile automatic UEFI boot on the documented machine",
+  "same_boot_full_rate_mma": {
+    "mma_f16f16f16_16_16_16": 82.6,
+    "mma_f16f16f16_32_8_16": 84.2,
+    "mma_f16f16f32_16_16_16": 84.2,
+    "mma_f16f16f32_32_8_16": 84.2,
+    "mma_bf16bf16f32_16_16_16": 84.2,
+    "mma_bf16bf16f32_32_8_16": 84.1,
+    "mma_tf32tf32f32_16_16_8": 42.1,
+    "fma_fp32": 19.0,
+    "fma_fp64": 0.3
+  },
+  "prior_lower_padmax_mma": {
+    "mma_f16f16f16_16_16_16": 69.7,
+    "mma_f16f16f16_32_8_16": 66.8,
+    "mma_f16f16f32_16_16_16": 67.4,
+    "mma_f16f16f32_32_8_16": 67.7,
+    "mma_bf16bf16f32_16_16_16": 67.4,
+    "mma_bf16bf16f32_32_8_16": 68.8,
+    "mma_tf32tf32f32_16_16_8": 34.5,
+    "fma_fp32": 15.8,
+    "fma_fp64": 0.3
+  },
+  "chrome_condition": "I closed Chrome on an external display; no applications were running on those external displays during the full-rate retest.",
+  "chrome_causality_limit": "Single close-and-retest observation; rendering/composition/cross-adapter-copy contributions not isolated in A-B-A",
+  "idle_before_after": {
+    "before": {
+      "gpu_percent": 27,
+      "pcie_rx_kb_s": 1736474,
+      "pcie_tx_kb_s": 48,
+      "power_limit_w": 140,
+      "sm_mhz": 1755
+    },
+    "after": {
+      "gpu_percent": 0,
+      "pcie_rx_kb_s": 732,
+      "pcie_tx_kb_s": 0,
+      "power_limit_w": 140,
+      "sm_mhz": 1755
+    }
+  },
+  "ultrabert": [
+    {
+      "batch": 1,
+      "tokens_per_filing": 2048,
+      "stock_tokens_s": 39375.77098067336,
+      "uefi_six_pass_median_tokens_s": 27708.133416159246,
+      "gain_percent": -29.631515203196635,
+      "uefi_passes": [
+        21858.001259391076,
+        33549.708201090056,
+        27136.59858815648,
+        28279.66824416201,
+        21838.234451250457,
+        28338.431160673725
+      ],
+      "uefi_range_tokens_s": [
+        21838.234451250457,
+        33549.708201090056
+      ],
+      "run_medians": [
+        27136.59858815648,
+        28279.66824416201
+      ]
+    },
+    {
+      "batch": 4,
+      "tokens_per_filing": 2048,
+      "stock_tokens_s": 55413.691754578926,
+      "uefi_six_pass_median_tokens_s": 65604.22909227948,
+      "gain_percent": 18.389926776279975,
+      "uefi_passes": [
+        66302.08076195746,
+        65597.47795636745,
+        65610.9802281915,
+        66073.73448072848,
+        65574.66282121508,
+        65160.25987746673
+      ],
+      "uefi_range_tokens_s": [
+        65160.25987746673,
+        66302.08076195746
+      ],
+      "run_medians": [
+        65610.9802281915,
+        65574.66282121508
+      ]
+    },
+    {
+      "batch": 1,
+      "tokens_per_filing": 8192,
+      "stock_tokens_s": 43774.5152915591,
+      "uefi_six_pass_median_tokens_s": 52899.00754787741,
+      "gain_percent": 20.844302205392438,
+      "uefi_passes": [
+        52847.53852847558,
+        53729.606672648086,
+        53870.2648566475,
+        52776.56802844219,
+        52673.9487715081,
+        52950.47656727923
+      ],
+      "uefi_range_tokens_s": [
+        52673.9487715081,
+        53870.2648566475
+      ],
+      "run_medians": [
+        53729.606672648086,
+        52776.56802844219
+      ]
+    },
+    {
+      "batch": 1,
+      "tokens_per_filing": 16384,
+      "stock_tokens_s": 36507.00348893264,
+      "uefi_six_pass_median_tokens_s": 47220.46307198395,
+      "gain_percent": 29.34631319795713,
+      "uefi_passes": [
+        47850.760766942956,
+        46974.76654536903,
+        47295.68230600942,
+        47539.21317729455,
+        47031.23914568443,
+        47145.24383795848
+      ],
+      "uefi_range_tokens_s": [
+        46974.76654536903,
+        47850.760766942956
+      ],
+      "run_medians": [
+        47295.68230600942,
+        47145.24383795848
+      ]
+    },
+    {
+      "batch": 1,
+      "tokens_per_filing": 32768,
+      "stock_tokens_s": 26741.112199481824,
+      "uefi_six_pass_median_tokens_s": 36638.35197395817,
+      "gain_percent": 37.01132436319581,
+      "uefi_passes": [
+        37079.45014506669,
+        36607.63990093654,
+        36494.54157797419,
+        37064.90475650567,
+        36669.0640469798,
+        35887.27924745941
+      ],
+      "uefi_range_tokens_s": [
+        35887.27924745941,
+        37079.45014506669
+      ],
+      "run_medians": [
+        36607.63990093654,
+        36669.0640469798
+      ]
+    }
+  ],
+  "post_ultrabert_mma": [
+    {
+      "mma_f16f16f16_16_16_16": 84.2,
+      "mma_f16f16f16_32_8_16": 84.1,
+      "mma_f16f16f32_16_16_16": 83.5,
+      "mma_f16f16f32_32_8_16": 83.5,
+      "mma_bf16bf16f32_16_16_16": 82.5,
+      "mma_bf16bf16f32_32_8_16": 82.0,
+      "mma_tf32tf32f32_16_16_8": 40.3,
+      "fma_fp32": 18.0,
+      "fma_fp64": 0.3
+    },
+    {
+      "mma_f16f16f16_16_16_16": 84.2,
+      "mma_f16f16f16_32_8_16": 84.1,
+      "mma_f16f16f32_16_16_16": 83.5,
+      "mma_f16f16f32_32_8_16": 83.4,
+      "mma_bf16bf16f32_16_16_16": 82.8,
+      "mma_bf16bf16f32_32_8_16": 81.2,
+      "mma_tf32tf32f32_16_16_8": 40.3,
+      "fma_fp32": 17.9,
+      "fma_fp64": 0.3
+    }
+  ],
+  "ultrabert_telemetry": [
+    {
+      "peak_c": 87.0,
+      "peak_w": 140.22,
+      "sampled_thermal_slowdown": true
+    },
+    {
+      "peak_c": 87.0,
+      "peak_w": 140.63,
+      "sampled_thermal_slowdown": true
+    }
+  ],
+  "four_saved_scores_exact_in_both_runs": true,
+  "model_checkpoint_inputs_settings_versions_match_stock": true,
+  "benchmark_protocol_sha256": "51761cf2bc0bc2fe28d85fbf3d347887eca0ba7544f01e4a19057c7a88a6102a",
+  "timing_passes": 6,
+  "stock_passes": 3,
+  "small_case_regression_and_noise_retained": true,
+  "limits": [
+    "1x2K timing noisy; no gain claim",
+    "Different dates from stock, clocks observed not locked; no interleaved A-B-A",
+    "Warm inference only, not training or complete filing pipeline",
+    "Four score checks do not establish general accuracy or long stability",
+    "No arming/firmware/task/power/driver/clock/partition/boot changes or reboot"
+  ],
+  "private_mma_report_sha256": "24c12c39a1c01ff6cb2a27598043d148a43cad446aa27735e4e1c6270cf5a235",
+  "private_ultrabert_report_sha256": "e3f7f2aea56097f3c32c8b0b6ef5ef053077a4416a6f54bbb063f2fee3f9ceae",
+  "private_model_data_redistributed": false
+}

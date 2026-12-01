@@ -1,58 +1,51 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<!-- Modified for Unlatched, 2026-11-28: experimental source release and explicit publication waivers. -->
-# Publishing the reviewed experimental source
+<!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI source publication scope. -->
+# Publishing the combined experimental source
 
-The operator accepted the completed tests as sufficient on 28 November 2026.
-**No additional laptop test is required by this release checklist.** Untested
-retry/exhaustion/fallback, disabled recovery/re-enrollment and full shutdown/
-full-boot behavior remain explicitly disclosed and waived for publication.
-The source release retains all native guards and [recovery instructions](RECOVERY.md).
+Target: [vorken/unlatched-gpu-unlock](https://github.com/vorken/unlatched-gpu-unlock).
+I chose the existing public repository, with Windows and UEFI as separate
+components. This update uses its existing public history, not the private
+workspace history or a new fork. It does not need a private-review repository
+or a repository visibility change.
 
-## 1. Use the final source snapshot
+## Review the combined presentation
 
-Publish the reviewed 0.10.8 r5 reviewfix1 source export, not the private driver
-working tree or hardware-test delivery. Preserve the final archive, checksum,
-licences, credits and provenance. Do not change the source to make it appear
-that an untested case passed. The optional future validation work is described
-by the untested cases in [readiness](PUBLICATION-READINESS.md), not a release hold.
+Use [PROJECT.json](../PROJECT.json) for the exact GitHub About description and
+topics. The [root overview](../README.md) presents both paths;
+[Windows](../windows/README.md) and [UEFI](../uefi/README.md) each explain their
+own requirements. Use the title **Windows r5 and UEFI UR4-r3 — experimental
+source update** and [RELEASE-NOTES.md](../RELEASE-NOTES.md) if creating a release.
+Publishing source does not require creating a GitHub release or uploading binaries.
 
-## 2. Run the file-only final checks
+Keep the unresolved overnight TDR, synthetic UEFI deployment refusal, exact
+A15 gate, test-signing distinction, upstream credit and measured-result limits
+visible. Do not turn a false hardware pass flag or a known failure into a pass.
+
+## Check the exact source
 
 ```powershell
-Set-Location -LiteralPath 'C:\src\unlatched-gpu-unlock'
 python -B .\tools\check_publication.py --require-release-ready
 if ($LASTEXITCODE -ne 0) { throw 'Source publication check failed' }
 python -B .\tests\publication\test_gate_waivers.py
-if ($LASTEXITCODE -ne 0) { throw 'Publication waiver models failed' }
+if ($LASTEXITCODE -ne 0) { throw 'Windows publication models failed' }
+python -B .\tests\publication\test_uefi_gate.py
+if ($LASTEXITCODE -ne 0) { throw 'UEFI publication models failed' }
 ```
 
-These checks do not query or change the GPU, arming, tasks, signing or power
-settings. Full native validation is carried only when the exact validated
-native inputs are unchanged. A future driver/operator change needs its own
-offline review and validation; it does not inherit the hardware result blindly.
+These are file-only checks. Carry previous native validation only while its
+exact inputs remain unchanged. A later runtime/controller change needs its own
+review and appropriate tests. Do not infer new hardware success from packaging.
 
-## 3. Review the exact upload
+## Upload only the reviewed source
 
-Target repository: https://github.com/vorken/unlatched-gpu-unlock.
-Public maintainer: vorken and Unlatched contributors. Use repository issues for
-non-sensitive reports and SECURITY.md for the security-report route.
-Keep the experimental scope, AMD/NVIDIA hybrid MUX details, Windows signing
-requirements and limitations visible in README and release notes.
+Use an ordinary non-forced push of the reviewed commit to `main`, after checking
+that the public branch still matches the reviewed base. A changed remote head
+requires review before integrating it. Set the GitHub About description and
+topics from PROJECT.json, then verify the public head and metadata.
 
-The upload must contain source/docs and the seven hash-allowlisted small test
-fixtures only. Exclude build output, private audit trees/history, firmware,
-NVIDIA packages, signed drivers/catalogs, keys/certificates, symbols, raw private
-collections, model weights and datasets. Use a clean source history; do not
-copy the private workspace's history or publish ticket identities.
-
-## 4. Choose the actual public upload
-
-After inspecting the exact source/archive and destination, commit/push the
-reviewed files and choose public visibility or an experimental source release.
-The preparation/checker never makes this remote change itself. Use the release
-title "0.10.8 r5 reviewfix1 — experimental Windows source release" and the
-prepared RELEASE-NOTES.md. Do not attach the private signed test delivery.
-
-The current installed laptop needs no reinstallation, Arm, EnableBoot or
-manual refill for publication. Its existing future bank is separate from
-source publication. No additional hardware action is implied by this guide.
+Exclude private audit trees/history, firmware, NVIDIA packages, signed drivers,
+catalogs, keys, symbols, raw captures, model weights and datasets. Preserve
+licences, notices, provenance and the exact source archive/hash. Non-sensitive
+reports go to repository issues; follow [SECURITY.md](../SECURITY.md) for sensitive
+reports. No installation, re-arming, refill, partition or boot-setting action is
+needed to publish this source.

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "purpose": "UR4 R3 OWNED DISPATCHER ROUTE FIX",
+  "session": "77777777-7777-4777-8777-777777777777",
+  "canonical_windows_entry": {
+    "exists": true,
+    "attributes": 7,
+    "base64": "AQAAAHQAVwBpAG4AZABvAHcAcwAgAEIAbwBvAHQAIABNAGEAbgBhAGcAZQByAAAABAEqAAEAAAAACAAAAAAAAAAgAwAAAAAAIiIiIiIiIkKCIiIiIiIiIgICBARGAFwARQBGAEkAXABNAGkAYwByAG8AcwBvAGYAdABcAEIAbwBvAHQAXABiAG8AbwB0AG0AZwBmAHcALgBlAGYAaQAAAH//BAA="
+  },
+  "engine_sha256": "d36ac8fb9b61549d93585229c04ee684f4c505d77dadf185ec7c7eb9de2945ba",
+  "fixture_scope": "Synthetic offline reference, never a captured or approved live Windows boot entry"
+}

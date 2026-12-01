@@ -1,6 +1,8 @@
 <!-- Modified for Unlatched, 2026-11-28: retain historical measurements and record final r5 release scope. -->
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-# Measured results and limits
+# Windows results
+
+This page retains the Windows-driver measurements. See [UEFI results](../uefi/docs/RESULTS.md) and [the unresolved overnight incident](../uefi/docs/KNOWN-ISSUES.md) for the separate preboot path.
 
 For the exact tested AMD/NVIDIA hybrid MUX, current hibernation/sleep/Fast
 Startup conditions and historical preboot interface/DMA limitation, see

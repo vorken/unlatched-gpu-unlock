@@ -1,21 +1,30 @@
-<!-- Modified for Unlatched, 2026-11-27: Windows integration/publication preparation; original notices retained. -->
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<!-- Modified for Unlatched, 2026-11-28: explicit repository reporting route. -->
+<!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI source publication scope. -->
 # Security and reporting
 
-This is experimental kernel code running below the NVIDIA driver. It uses
-undocumented GPU behavior and guarded PCI configuration writes/reset handoff.
-The native target is narrow; broader device support requires separate review.
-The legacy Windows helper/CLI, raw physical DMA fallback and platform reset
-are not included in the operator flow. The AMD/iGPU stack is outside scope.
+This project contains experimental Windows kernel and preboot UEFI code using
+undocumented GPU behavior, PCI configuration writes, DMA mappings and reset
+handoff. Support is narrow and component-specific. The UEFI public storage
+profile deliberately refuses deployment; the exact A15 firmware checks must
+not be bypassed to imply support for other firmware or machines.
 
-The automatic worker runs as SYSTEM from a protected installation. Exact image,
-catalog, selected signer, proof and task identity checks remain important.
-Recovery must disable the native gate before task/file cleanup and preserve
-evidence. Administrative compromise is outside those directory protections.
+The Windows path uses a locally test-signed KMDF filter. The UEFI path runs
+before the original Windows loader and requires the experimental filter to be
+absent. Both tested paths used Secure Boot off. A source build does not confer
+trust, install a driver, enroll the UEFI route or validate a different profile.
 
-Once a repository is public, prefer its private vulnerability-reporting channel
-if enabled. Otherwise open an issue asking for a private contact, with a minimal
-description and no sensitive attachments. Do not post private keys, dumps,
-firmware, personal paths, GPU UUIDs, model weights or filing data. The repository is https://github.com/vorken/unlatched-gpu-unlock.
-Preparing the source does not enable private reporting or contact anyone.
+Windows-side automatic workers run as SYSTEM from protected installations.
+Exact image, signer where applicable, proof, task and boot identity checks
+matter. Follow the component's recovery instructions and preserve evidence
+before cleanup. Administrative compromise is outside these path protections.
+The AMD/iGPU driver is outside the implementation scope, even though my hybrid
+test system also uses it. The [overnight graphics failure](uefi/docs/KNOWN-ISSUES.md)
+remains unresolved.
+
+For sensitive reports, prefer the repository's private vulnerability-reporting
+channel if enabled. Otherwise open an issue asking for a private contact with
+a minimal description and no sensitive attachments. Do not post private keys,
+raw dumps, firmware, personal paths, GPU UUIDs, model weights or private data.
+The repository is https://github.com/vorken/unlatched-gpu-unlock.
+Preparing or uploading source does not itself enable private reporting or
+contact anyone.

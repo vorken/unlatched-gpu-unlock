@@ -2,7 +2,7 @@
   "source_version": "0.10.8",
   "driver_version": "0.10.8.0",
   "revision": 5,
-  "state": "experimental source release prepared; not yet uploaded",
+  "state": "Combined Windows and UEFI experimental source update prepared for the existing public repository",
   "immediate_base": {
     "repository": "https://github.com/blhs2030/GPU-Unlock-windows",
     "commit": "e1bb9b6dbe020bd9eb02c23d0718c033fb7b0d2c"
@@ -24,7 +24,7 @@
     "Portable offline validation and source packaging",
     "Dated notices, credits and sanitized historical results"
   ],
-  "binary_policy": "No executable, driver, certificate, firmware, model or dataset. Seven exact small driver-record test fixtures are hash-allowlisted.",
+  "binary_policy": "No executable, driver, certificate, firmware, model, dataset, raw dump or private deployment identity. Existing hash-allowlisted Windows records and sanitized UEFI host fixtures only.",
   "operator_revision": "r5-reviewfix1",
   "project_name": "unlatched-gpu-unlock",
   "inherited_notices_review": {
@@ -140,5 +140,19 @@
   "related_prior_work": {
     "yuuichirou0808": "Published boot-filter and PCI-state/Code 43 restoration, including MSI/MSI-X; no implementation copied; our narrow MSI repair independently implemented.",
     "XWIDE": "Comparison/reference only; no implementation included."
-  }
+  },
+  "components": {
+    "windows": {
+      "revision": "0.10.8 r5 reviewfix1",
+      "source_origin": "Existing immediate_base and Windows provenance fields",
+      "runtime_inputs_changed_in_this_update": false
+    },
+    "uefi": {
+      "revision": "UR4-r3",
+      "source_provenance": "uefi/PROVENANCE.json",
+      "public_profile": "Synthetic reference, deployment refused",
+      "runtime_inputs_changed_from_reviewed_export": false
+    }
+  },
+  "current_known_issue": "UEFI-20261201-TDR: unresolved overnight graphics deadlock and failed NVIDIA recovery; see uefi/docs/KNOWN-ISSUES.md"
 }

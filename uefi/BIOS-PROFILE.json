@@ -1,0 +1,36 @@
+{
+  "firmware": "N.1.61A15 / EC1.36, GM5ZN8W tested machine",
+  "A17_rejected": true,
+  "modules": [
+    {
+      "module": "PciBus",
+      "array": "PciBusCode",
+      "prefix": "PCIBUS",
+      "pe_sha256": "96f66141d779dc011f4cc2677f7c31d4a21c817607ae972c722f492472d763a9",
+      "code_sha256": "4788d195ee1e03f4334013b73f1973cbb87ffa4ef4fd267bb46a01bb8e7c6509",
+      "code_bytes": 66640,
+      "code_rva": 672,
+      "image_size": 75584
+    },
+    {
+      "module": "AmdNbioIOMMUDxe",
+      "array": "IommuCode",
+      "prefix": "IOMMU",
+      "pe_sha256": "196ed281652ffa93097f4a1c77cf1c2b16d8aa654731df4d5b04968e7d1faf51",
+      "code_sha256": "aa83fdaae51fa182b22e43c5d0bb0e3fd5de6beb321cfe3835bb0a57a61f2041",
+      "code_bytes": 21117,
+      "code_rva": 672,
+      "image_size": 29504
+    },
+    {
+      "module": "PciRootBridge",
+      "array": "RootCode",
+      "prefix": "ROOT",
+      "pe_sha256": "a101f77874ce842bdbb8b6d9e148a9b107c186a970a3518ab295467a6246a34e",
+      "code_sha256": "6cfc718ee2b298c266c05f4ee86b9c9545163a3764edf5d45a3adfa3abbcb11f",
+      "code_bytes": 25280,
+      "code_rva": 672,
+      "image_size": 30272
+    }
+  ]
+}

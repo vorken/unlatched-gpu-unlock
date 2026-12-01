@@ -2,6 +2,13 @@
 <!-- Modified for Unlatched, 2026-11-28: record final experimental publication scope. -->
 # Modification notices
 
+On 30 November 2026 I added [UR4-r3 UEFI source](uefi/README.md), with its
+[separate modification record](uefi/MODIFICATIONS.md), inherited credits,
+synthetic storage identities and sanitized evidence. I left the Windows
+driver/controller algorithms unchanged. I extended the source checker for
+the separate UEFI review status and retained EDK2 licensing; local generated
+firmware comparisons, payloads and validation outputs stay out of archives.
+
 Modified 27 November 2026 for unlatched-gpu-unlock. The immediate base is
 blhs2030/GPU-Unlock-windows at `e1bb9b6dbe020bd9eb02c23d0718c033fb7b0d2c`.
 Original license/copyright notices remain. Changed retained source and
@@ -43,3 +50,7 @@ Modified 28 November 2026: final experimental source-release preparation on expl
 Modified 28 November 2026: documentation-only follow-up records current read-only power settings, differentiates effective Fast Startup off from stored HiberbootEnabled=1, and explains historical missing EFI PCI I/O publication/device DMA permissions accurately. Native/code/tests/tools/build unchanged from the immediately preceding release-ready snapshot.
 
 Modified 28 November 2026: clarify yuuichirou0808 prior PCI-state/Code 43 work, separate independent MSI implementation from prior design, retire stale authorship counts, preserve unavailable-reference notices and benchmark/NVIDIA distribution boundaries. Documentation/provenance only; native code/tests/tools/build unchanged.
+
+## Combined description update — 1 December 2026
+
+I rewrote the project overview, About-description metadata, component landing pages, documentation index and release notes for both Windows and UEFI. I added a sanitized report of the unresolved overnight graphics failure. I retained all native code, build paths, licences, upstream notices and prior evidence bytes. The new source-publication description does not convert an untested case or observed failure into a pass.

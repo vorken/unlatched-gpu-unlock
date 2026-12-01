@@ -1,115 +1,94 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<!-- Modified for Unlatched, 2026-11-28: experimental source release and explicit publication waivers. -->
-# unlatched-gpu-unlock
+<!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI overview and current stability disclosure. -->
+# Unlatched GPU Unlock — Windows and UEFI
 
-Run [Zagitta's GPU unlock](https://github.com/Zagitta/gpu-unlock) at boot on
-Windows, before NVIDIA initializes the GPU. **The unlock engine and technique
-are Zagitta's.** This project supplies the Windows KMDF filter, framework DMA
-ownership, reset/MSI handoff, diagnostics and operator tools. See
-[credits](CREDITS.md) and [source provenance](PROVENANCE.json).
+I integrate [Zagitta's NVIDIA tensor-rate unlock](https://github.com/Zagitta/gpu-unlock)
+through two boot paths: a Windows KMDF filter and a native UEFI application.
+**The unlock engine and technique are Zagitta's.** I provide the integration,
+transport, boot/recovery tooling and validation described in
+[credits](CREDITS.md) and [provenance](PROVENANCE.json).
 
-**0.10.8 r5 reviewfix1 — experimental source release.** Tested on one XMG CORE
-15 / TongFang GM5ZN8W with an RTX 3080 Laptop GPU (GA104, 10de:249c, subsystem
-11141d05, revision A1), Ryzen 9 5900HX, Windows 11 26200 and NVIDIA 617.42.
-This is an AMD/NVIDIA hybrid MUX system: AMD drives the internal panel, NVIDIA
-drives two external displays. Firmware MUX mode and the AMD stack were unchanged.
-The driver retains this narrow device/bus allowlist; other configurations
-are unsupported by the evidence.
+**Experimental source, tested on one laptop.** I measured the intended tensor-rate
+increase, but I have not established general compatibility or reliable long-term
+operation. On 1 December 2026, my UEFI-unlocked test boot suffered an overnight
+graphics deadlock and failed NVIDIA timeout recovery (`0x116`). The trigger is
+unresolved. See the [incident and other UEFI limits](uefi/docs/KNOWN-ISSUES.md).
 
-The tested machine used VBS/HVCI enabled, Windows test signing enabled and
-Secure Boot disabled. This source release builds **unsigned** packages;
-deployment requires a separately reviewed, locally signed delivery.
-It does not remove Windows signing requirements or provide a UEFI unlock.
+## Choose a path
 
-Tested with hibernation disabled, no available system standby states and sleep/
-hibernate timers set to Never. Windows Fast Startup is effectively off because
-hibernation is disabled, although its saved preference remains on. Display
-timeout is ten minutes. See [exact tested conditions and the earlier UEFI
-interface/DMA blocker](docs/TESTED-CONDITIONS.md).
+| Component | Integration point | Tested configuration | Start here |
+| --- | --- | --- | --- |
+| Windows — 0.10.8 r5 reviewfix1 | KMDF lower filter before NVIDIA initialization | Locally test-signed driver; Windows test signing on; Secure Boot off | [Windows source, build and recovery](windows/README.md) |
+| UEFI — UR4-r3 | Native EFI unlock before handing off to the original Windows loader | No experimental Windows filter; test signing off; Secure Boot off; exact A15 firmware/storage profile | [UEFI source, profile and build](uefi/README.md) |
 
-## What it achieves
+I use these as alternative paths. The UEFI readiness checks require the
+experimental Windows filter to be absent. The published UEFI controller has
+synthetic storage identities and deliberately refuses live deployment; it is
+reference source for review and adaptation, not a general installer.
 
-The unlock removes the observed tensor rate cap in FP16/BF16 with FP32
-accumulation and in TF32. Short first-r5-boot MMA measurements were:
+Both paths were tested on an XMG CORE 15 / TongFang GM5ZN8W with a Ryzen 9 5900HX,
+RTX 3080 Laptop GPU (GA104, `10de:249c`, subsystem `11141d05`), Windows 11 26200
+and NVIDIA 617.42. The AMD iGPU drives the internal panel; NVIDIA drives the
+external displays. VBS/HVCI remained enabled. Other machines and firmware
+versions need their own review and evidence. The UEFI A15 comparisons reject A17.
 
-| Operation | Stock | r5 unlocked |
-| --- | ---: | ---: |
-| FP16 inputs, FP32 accumulation | 42.3 TFLOPS | 83.2–84.2 TFLOPS |
-| BF16 inputs, FP32 accumulation | 42.3 TFLOPS | 83.2–84.1 TFLOPS |
-| TF32 | 21.1 TFLOPS | 41.1–41.6 TFLOPS |
+## Measured results and limits
 
-Controls did not show that doubling. Matched warm inference with a selected
-Haiku-supervised UltraBERT-150M student measured:
+The unlock removes the observed rate cap for FP16/BF16 inputs with FP32
+accumulation and for TF32. These short matched-benchmark results are separately
+scoped to each component:
 
-| Batch x context | Stock tokens/s | r5 tokens/s | Gain |
+| Operation | Saved stock | Windows r5 | UEFI UR4-r3 |
 | --- | ---: | ---: | ---: |
-| 1 x 2K | 39,376 | 38,450 | -2.4%; no clear gain |
-| 4 x 2K | 55,414 | 64,973 | +17.3% |
-| 1 x 8K | 43,775 | 52,518 | +20.0% |
-| 1 x 16K | 36,507 | 47,185 | +29.2% |
-| 1 x 32K | 26,741 | 36,312 | +35.8% |
+| FP16 → FP32 | 42.3 TFLOPS | 83.2–84.2 TFLOPS | 84.2 TFLOPS |
+| BF16 → FP32 | 42.3 TFLOPS | 83.2–84.1 TFLOPS | 84.2 TFLOPS |
+| TF32 | 21.1 TFLOPS | 41.1–41.6 TFLOPS | 42.1 TFLOPS |
 
-r5 figures use all six timing passes across two complete runs; three saved
-stock passes form the comparison. The first r5 run had timing noise at 2K/8K;
-both runs and their ranges are retained. Same checkpoint, inputs, BF16/
-FlashAttention settings and versions; four saved full-window scores match
-exactly in each run. Stock and r5 were measured on different days, with clocks
-observed rather than locked. Peak r5 temperature was 86 C, without a sampled
-thermal-slowdown flag. Weights and private inputs are not redistributed.
-**The 32K gain is inference, not training or complete filing-pipeline speed.**
-See [all measurements and limitations](docs/RESULTS.md).
+Clocks were observed, not locked. Background display activity affected absolute
+rates; the UEFI full-rate capture followed closing Chrome on an external display.
+After inference, UEFI rates were lower but retained the unlocked pattern. These
+figures do not establish sustained performance or stability.
 
-## Automatic arming
+For a selected UltraBERT checkpoint, larger batches/contexts improved warm
+inference by about 17–36% on Windows r5 and 18–37% on UEFI. The latest UEFI
+1 × 2K case was noisy and **29.6% slower** than the saved stock run. Both UEFI
+inference runs reached 87°C with sampled thermal slowdown. Four saved full-window
+scores matched exactly per run; that does not establish general model accuracy.
+I make no training-speed or complete filing-pipeline claim.
 
-r5 retains the proven engine, DMA, cold Fill, reset and MSI handoff. It uses a
-durable bank of **five eligible attempt boots total**: first attempt plus four
-retries. The first Fill spends one durably before GPU access. A verified healthy
-boot renews five future attempts after the health window. A crash before Fill
-spends no GPU attempt. Explicit failure or exhaustion disables automatic mode.
+See [Windows results](docs/RESULTS.md), [UEFI results](uefi/docs/RESULTS.md),
+and [current known issues](uefi/docs/KNOWN-ISSUES.md) for complete conditions,
+ranges and limitations. Earlier Windows publication waivers are not UEFI tests.
 
-A protected SYSTEM task with no triggers permits an Administrator to refill
-future attempts manually after validation. It does not run the engine in the
-current boot. The optional user status window appears three minutes after
-login and reports accepted boot proof and sampled NVIDIA/monitor health;
-it does not measure current tensor throughput.
+## Repository layout
 
-Two consecutive normal r5 boot/renewal cycles passed. The real login window,
-SYSTEM task identities/security, operator payload hash/ACL traversal and a
-regular enabled-session manual refill were checked. After ordinary display
-timeout, MMA retained unlocked ratios and monitoring remained healthy through
-430 dropped diagnostic events. Absolute rates and controls were lower in that
-later run (67.0/65.2/32.8 TFLOPS); the cause is unestablished.
+- [`windows/`](windows/README.md): KMDF driver, controller, decoders and Windows landing page.
+- [`uefi/`](uefi/README.md): EFI source, native transport, dispatcher, reference controller and UEFI evidence.
+- [`kernel/`](kernel): the credited engine and the existing Windows build inputs.
+- [`docs/`](docs/README.md): documentation index, Windows procedures and historical evidence.
+- [`tests/`](tests) and [`tools/`](tools): host models, source checks, packaging and asset preparation.
+- [`firmware/`](firmware/NOTICE.md): local preparation tools and asset provenance; no firmware payloads.
 
-**Hardware scenarios left untested:** login-restart retry/exhaustion/fallback,
-disabled-session recovery/re-enrollment and full shutdown/power-on behavior.
-I accepted these limitations for this experimental source release;
-they are recorded as publication waivers, never test passes. Sleep, hibernation
-or D3cold can erase the unlock. No long-duration, broad accuracy, other-GPU or
-GPU-power-loss persistence claim is made. Native safety guards remain intact.
-See [readiness](docs/PUBLICATION-READINESS.md), [boot policy](docs/BOOT-POLICY-REVIEW.md),
-[operations](docs/OPERATIONS.md) and [recovery](docs/RECOVERY.md).
+I retained the existing source/build paths so the Windows build and tests keep
+their reviewed inputs. The two landing pages explain their own build and
+deployment constraints. Building this source does not install or enroll either path.
 
-## Offline build
+## Credits, distribution and reporting
 
-```powershell
-Set-Location -LiteralPath 'C:\src\unlatched-gpu-unlock'
-python -B .\tools\verify.py --clang 'C:\toolchains\llvm-mingw\bin\clang.exe' --wdk-root 'C:\toolchains\wdk' --output .\build\validation
-```
+I reused the credited Windows engine port and UEFI compatibility/I/O base,
+including their upstream lineage and TianoCore headers. I distinguish those
+contributions from my native transport, DMA ownership, boot routing, bounded
+attempt policy and validation work. See [project credits](CREDITS.md),
+[UEFI credits](uefi/CREDITS.md) and the preserved component notices.
 
-The verifier runs native tests, mocked operator/policy/recovery checks,
-regression variants, two WDK analysis builds, INF validation and unsigned
-package checks. It performs no signing, installation, task registration, GPU
-test, power-setting change or reboot. See [prerequisites](docs/BUILD.md).
+This source package includes no NVIDIA/BIOS firmware, EFI or SYS executables,
+signed deliveries, certificates/keys, symbols, model weights, datasets or raw
+private dumps. The UEFI BIOS comparison arrays are generated locally from exact
+pinned inputs. Seven existing small Windows record fixtures and sanitized UEFI
+test data support host checks. Private deployment identities are excluded.
 
-No NVIDIA firmware/packages, signed drivers/catalogs, certificates/keys,
-symbols, model weights, filing data or raw private captures are included.
-Seven exact small driver-record fixtures support offline tests.
-[Local firmware preparation](docs/BUILD.md) uses pinned upstream inputs;
-see [distribution scope](firmware/NOTICE.md). The retired Windows user-mode
-tool is omitted; shared compatibility headers and simulator remain for tests.
-
-Maintained by [vorken](https://github.com/vorken) and Unlatched contributors.
-Use [repository issues](https://github.com/vorken/unlatched-gpu-unlock/issues)
-for non-sensitive reports and [SECURITY.md](SECURITY.md) for security reporting.
-The combined work is GPL-2.0-only; original notices and component MIT notices
-are retained. No warranty. NVIDIA and Microsoft do not endorse the project.
+The project uses GPL-2.0-only with applicable inherited MIT and BSD notices
+preserved. Maintained by [vorken](https://github.com/vorken) and Unlatched
+contributors. Use [issues](https://github.com/vorken/unlatched-gpu-unlock/issues)
+for non-sensitive reports and [SECURITY.md](SECURITY.md) for private-reporting
+guidance. NVIDIA and Microsoft do not endorse this project.

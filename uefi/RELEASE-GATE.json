@@ -1,0 +1,61 @@
+{
+  "scope": "experimental_source_reference",
+  "final_source_review_passed": true,
+  "synthetic_storage_profile": true,
+  "public_deployment_enabled": false,
+  "windows_publication_waivers_reused": false,
+  "all_hardware_tests_passed": false,
+  "remote_upload_authorized_by_this_preparation": true,
+  "hardware_demonstrated": [
+    "Normal internal boot without USB/F7",
+    "External displays connected during boot",
+    "Current engine/cleanup/handoff and healthy seven-attempt renewal",
+    "One retry admission",
+    "Pinned MMA and selected UltraBERT score/performance checks"
+  ],
+  "untested_or_unproven": [
+    "All-seven exhaustion",
+    "Many consecutive automatic cycles",
+    "General recovery",
+    "Long-duration stability/general numerical accuracy",
+    "Sleep/D3cold persistence",
+    "Latest SSD log exact media durability",
+    "Synthetic public profile hardware behavior"
+  ],
+  "software_checks": {
+    "two_efi_build_and_pe_checks": true,
+    "current_native_host_models": true,
+    "asan_and_14_behavioral_mutants": true,
+    "controller_75_cases_each_ps51_ps7": true,
+    "private_profile_native_byte_reproduction": true,
+    "local_bios_generator_reproduces_all_three_exact_arrays": true,
+    "source_privacy_and_license_scan": true
+  },
+  "sanitized_evidence": [
+    {
+      "path": "uefi/docs/evidence/boot-and-profile-20261130.json",
+      "sha256": "9cdafda2d27455d8688d936092fe32e773a084b9ccfddb01391c3a850b37b534"
+    },
+    {
+      "path": "uefi/docs/evidence/overnight-graphics-failure-20261201.json",
+      "sha256": "de36a6dfb469ce86cd63557367a4da72262bed95ffc069f03d5e4db2bfed781a"
+    },
+    {
+      "path": "uefi/docs/evidence/performance-20261130.json",
+      "sha256": "0d3138ed230f97b3775b75ab3b050f78085e8f17561aacba1f6e7f133c5f7c52"
+    },
+    {
+      "path": "uefi/docs/evidence/software-validation-20261130.json",
+      "sha256": "11c7907afe772722597208fbf1c03d9760d2b74b323592dd832dcd405ff9592c"
+    }
+  ],
+  "known_stability_failures": [
+    {
+      "id": "UEFI-20261201-TDR",
+      "status": "unresolved",
+      "evidence": "uefi/docs/evidence/overnight-graphics-failure-20261201.json"
+    }
+  ],
+  "current_long_duration_stability_passed": false,
+  "publication_scope": "Experimental source publication; no stable-operation, general-installer or broad-hardware claim"
+}

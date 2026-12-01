@@ -1,25 +1,22 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<!-- Modified for Unlatched, 2026-11-28: experimental source release and explicit publication waivers. -->
-# Source release checklist
+<!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI source publication scope. -->
+# Combined source publication checklist
 
-- [x] Preserve original licences/notices, Zagitta-led credits and provenance.
-- [x] Dated modification notices/SPDX, rewritten README, retired-tool removal.
-- [x] Remove private paths/identities and prohibit firmware, signed binaries,
-  keys/certificates, symbols, weights, datasets and raw private captures.
-- [x] Full offline validation for the unchanged native code and operator policy.
-- [x] Two exact consecutive normal r5 boots/renewals, MMA and UltraBERT evidence.
-- [x] Real login window; saved exact SYSTEM task/security review and operator
-  protected payload hash/ACL traversal pass.
-- [x] Display-timeout unlocked ratios and healthy post-ack overflow handling.
-- [x] Regular enabled-session full-bank manual replacement, scoped accurately.
-- [x] Operator accepted untested retry/exhaustion/fallback, disabled recovery/
-  re-enrollment and full shutdown/full-boot as experimental release limitations.
-  Actual hardware flags stay false; native guards and recovery docs remain.
-- [x] Final owner/repository/contact, results/limits, credits/licences and exact
-  source/index/archive review; strict source publication check.
-- [ ] Upload the reviewed source and make it public in a separately chosen
-  publication action. This preparation does not push or change visibility.
+- [x] Shared overview and separate Windows/UEFI landing pages, results and build paths.
+- [x] First-person project prose with Zagitta-led credits and preserved upstream notices.
+- [x] Distinct signing requirements: Windows test-signed filter versus UEFI with test signing off.
+- [x] Windows r5 native inputs and historical evidence retained; four waivers remain explicitly scoped.
+- [x] UEFI reviewed native inputs retained; synthetic reference profile refuses live deployment.
+- [x] Exact A15, one-laptop and storage-profile limits remain visible; A17 remains rejected.
+- [x] Seven-attempt UEFI policy and five-attempt Windows policy described separately.
+- [x] Unresolved 1 December overnight graphics failure disclosed in README, release notes and known issues.
+- [x] Short performance gains, slower 1 × 2K inference, thermal flags and accuracy limits disclosed.
+- [x] Source-only distribution excludes private identities, firmware, keys, raw dumps and executable payloads.
+- [x] Strict source checks, privacy/licence scan, publication models and input-preservation checks.
+- [ ] Retain the exact final staged index and source archive in the local preparation receipt.
+- [ ] Push the reviewed commit to the existing public repository and verify its About metadata.
 
-The scope is an experimental source release. Training throughput, general
-accuracy, long-duration stability and other hardware remain unmeasured.
-See [the publication procedure](PREPUBLICATION-STEPS.md).
+The last two actions are recorded by the local preparation/publication receipts;
+this checklist alone is not evidence of a remote upload. I do not publish the
+private signed Windows delivery or the hardware-tested private UEFI profile.
+See [publication steps](PREPUBLICATION-STEPS.md).

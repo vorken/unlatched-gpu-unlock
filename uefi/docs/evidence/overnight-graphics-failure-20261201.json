@@ -1,0 +1,58 @@
+{
+  "id": "UEFI-20261201-TDR",
+  "status": "unresolved",
+  "scope": "Private hardware-tested exact profile; source export is a separate synthetic unenrolled profile",
+  "date": "2026-12-01",
+  "timezone": "Europe/Zurich",
+  "all_screens_black_including_internal_panel": true,
+  "sequence": [
+    {
+      "local": "2026-12-01T08:47:47.990000+01:00",
+      "code": "0x193",
+      "failure_bucket": "LKD_0x193_dxgkrnl!ProcessDeadlockThread",
+      "dump_sha256": "6835e6735d03c07974658c694cfaf83af1e49bfbefbee7cb1c282a5654e65349"
+    },
+    {
+      "local": "2026-12-01T08:50:51.498000+01:00",
+      "code": "0x141",
+      "failure_bucket": "LKD_0x141_IMAGE_nvlddmkm.sys",
+      "dump_sha256": "3522dd9ea55eec2413c3c03f8662a8d6953f1b50185ba348dd35e26801711b01"
+    },
+    {
+      "local": "2026-12-01T08:51:06.376000+01:00",
+      "code": "0x193",
+      "failure_bucket": "LKD_0x193_watchdog!WdpDbgCaptureTriageDump",
+      "dump_sha256": "4823d9128359d07cc0ea7cfe3501d1b073a9ad5acdf051f1ff77aa95849119d0"
+    },
+    {
+      "local": "2026-12-01T08:51:58.180000+01:00",
+      "code": "0x116",
+      "failure_bucket": "0x116_IMAGE_nvlddmkm.sys",
+      "dump_sha256": "8cb82098a90c31fd3cdb9b8de2998a1497e0645e9fa66017cb42a327c4fc8931"
+    }
+  ],
+  "fatal_code": "0x116 VIDEO_TDR_FAILURE",
+  "module": "nvlddmkm.sys",
+  "last_reset_status": "0xC000009A",
+  "uptime": "0 days 10:36:25.064",
+  "full_system_sleep_recorded": false,
+  "gpu_power_state_at_failure_known": false,
+  "unlock_causation_established": false,
+  "root_cause_isolated": false,
+  "post_reboot_engine_cleanup_and_healthy_renewal": true,
+  "post_reboot_mma_measured": false,
+  "post_reboot_proof_is_not_stability_fix": true,
+  "driver": "617.42",
+  "bios": "N.1.61A15",
+  "system_setting_changes_by_investigation": false,
+  "limits": [
+    "System recovery-worker context does not identify a triggering user application",
+    "Status insufficient resources does not prove RAM/VRAM exhaustion",
+    "No crash-time temperature/workload history",
+    "Triage/private-symbol limits prevent full lock-owner reconstruction"
+  ],
+  "next_isolation": "Matched stock/unlocked idle/display-return tests with the same monitor and background conditions; not performed",
+  "private_report_sha256": "e0cba28c3b404963f98b34d4d7125ebc7ff869dd0da1b965f24a57c52978ae1a",
+  "raw_dumps_or_private_machine_identifiers_included": false,
+  "application_causation_established": false
+}

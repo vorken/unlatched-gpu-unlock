@@ -139,5 +139,11 @@
   },
   "final_review_completed_on": "2026-11-28",
   "final_review_scope": "Source/evidence/privacy/licences/credits/contact/unsigned archive and index review; focused publication tool/models rechecked. Native validation carried by exact hash. Untested hardware cases explicitly waived only for publication. Documentation follow-up adds read-only current power conditions and hash-bound historical UEFI interface/DMA explanation; no hardware-test pass flag changes.",
-  "tested_conditions_document": "docs/TESTED-CONDITIONS.md"
+  "tested_conditions_document": "docs/TESTED-CONDITIONS.md",
+  "hardware_scope": "Historical Windows r5 only; UEFI has its own gate and unresolved runtime failure",
+  "components": {
+    "windows": "0.10.8 r5 reviewfix1",
+    "uefi": "UR4-r3 experimental reference"
+  },
+  "combined_source_update_on": "2026-12-01"
 }

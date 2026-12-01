@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "efi_pe_builds": 2,
+  "native_asan_executions": 10,
+  "native_behavioral_mutants_rejected": 14,
+  "controller_cases_per_host": 75,
+  "controller_hosts": [
+    "Windows PowerShell 5.1",
+    "PowerShell 7"
+  ],
+  "all_model_os_firmware_disk_task_boundaries_mocked": true,
+  "exact_original_profile_efi_reproduction": true,
+  "no_efi_executed_no_deployment": true,
+  "logs": {
+    "engine-build.log": "c82bd938f6a69c95a9763a4b806f5415c3940bc36469665f58ca29d1fd6576f2",
+    "bootstrap-build.log": "5ff341196a0b73777961726239c03c3f0b2fef6495a30e0e323630c92aa33d3a",
+    "host-models-current.log": "e0dfc90726b2aae43c99e86e3c05a294b6491d271eb6de9306a3edb6dcff620e",
+    "auto-models.log": "a847c5a2e1255f1019b5ef04b0756a4457880ae3e7541d40a5c33a0bd8915638",
+    "bootstrap-models.log": "45118d755319c378cb2618caac2928c28f2caa6843748ab98bf502caae85eb78",
+    "controller-ps51-v4.log": "3f2b9c411f5962461744adb2b80ed8e5efa092449250e5b3356629d9564ec47b",
+    "controller-ps7.log": "8aaed3210c67c033c27b44ff457bac61e09051c8703f1d5f81d802ed330c764f",
+    "engine-pinned-path-reproduction.log": "bbbe27a8d82cd875ca28c550c7688a1f59c62c3d7e83129cda26af91bc81e2da"
+  }
+}

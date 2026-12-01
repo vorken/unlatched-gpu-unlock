@@ -2,6 +2,11 @@
 /build/
 /audit/
 /run/
+/uefi/payload/
+/uefi/verification/
+/uefi/MANIFEST.json
+/uefi/source/observer/bios_fingerprints.h
+*.efi
 __pycache__/
 .pytest_cache/
 *.pyc

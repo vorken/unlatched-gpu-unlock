@@ -1,0 +1,29 @@
+{
+  "name": "unlatched-gpu-unlock",
+  "title": "Unlatched GPU Unlock \u2014 Windows and UEFI",
+  "description": "Experimental Windows-driver and UEFI integrations of Zagitta's NVIDIA tensor-rate unlock, with bounded boot/recovery tooling. Tested on one RTX 3080 Laptop/AMD hybrid system; known stability limits documented.",
+  "repository": "https://github.com/vorken/unlatched-gpu-unlock",
+  "topics": [
+    "nvidia",
+    "gpu-unlock",
+    "windows",
+    "uefi",
+    "kmdf",
+    "tensor-cores",
+    "ga104",
+    "experimental"
+  ],
+  "components": {
+    "windows": {
+      "revision": "0.10.8 r5 reviewfix1",
+      "entry": "windows/README.md",
+      "scope": "Experimental KMDF boot-filter source"
+    },
+    "uefi": {
+      "revision": "UR4-r3",
+      "entry": "uefi/README.md",
+      "scope": "Experimental exact-profile reference source; public storage profile deliberately not enrolled"
+    }
+  },
+  "distribution": "Source and reviewed small test fixtures only; no firmware, EFI/SYS binaries, private deployment identities or raw dumps"
+}
