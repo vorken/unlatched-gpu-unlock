@@ -2,8 +2,8 @@
 <!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI overview and current stability disclosure. -->
 # Unlatched GPU Unlock — Windows and UEFI
 
-This project integrates [Zagitta's NVIDIA tensor-rate unlock](https://github.com/Zagitta/gpu-unlock)
-through two boot paths: a Windows KMDF filter and a native UEFI application.
+This repository provides Windows KMDF and native UEFI integrations of
+[Zagitta's NVIDIA tensor-rate unlock](https://github.com/Zagitta/gpu-unlock).
 **The unlock engine and technique are Zagitta's.** The integration, transport,
 boot/recovery tooling and validation are described in
 [credits](CREDITS.md) and [provenance](PROVENANCE.json).

@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 # UEFI integration: UR4-r3
 
-The UEFI integration runs [Zagitta's unlock engine](https://github.com/Zagitta/gpu-unlock)
-before Windows, then hands off to the original Windows EFI loader. The engine
+The native UEFI application runs [Zagitta's unlock engine](https://github.com/Zagitta/gpu-unlock)
+before Windows, then transfers control to the original Windows EFI loader. The engine
 and unlock technique are Zagitta's. The implementation reuses the credited
 Windows engine port and parts of [tobecsw's UEFI port](https://github.com/tobecsw/rtx3080m-unlock).
 See [credits](CREDITS.md), [provenance](PROVENANCE.json) and

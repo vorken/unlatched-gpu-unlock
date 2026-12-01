@@ -6,10 +6,10 @@
 
 This page covers the Windows driver and its November 2026 evidence. The later UEFI overnight failure is documented separately in [known issues](../uefi/docs/KNOWN-ISSUES.md). Each component requires its own validation.
 
-Run [Zagitta's GPU unlock](https://github.com/Zagitta/gpu-unlock) at boot on
-Windows, before NVIDIA initializes the GPU. **The unlock engine and technique
-are Zagitta's.** This project supplies the Windows KMDF filter, framework DMA
-ownership, reset/MSI handoff, diagnostics and controller tools. See
+The Windows KMDF lower filter runs [Zagitta's GPU unlock](https://github.com/Zagitta/gpu-unlock)
+at boot, before NVIDIA initializes the GPU. **The unlock engine and technique
+are Zagitta's.** The integration supplies framework DMA ownership, reset/MSI
+handoff, diagnostics and controller tools. See
 [credits](../CREDITS.md) and [source provenance](../PROVENANCE.json).
 
 **0.10.8 r5 reviewfix1 — experimental source release.** Tested on one XMG CORE
