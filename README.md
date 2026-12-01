@@ -26,7 +26,7 @@ experimental Windows filter to be absent. The published UEFI controller has
 synthetic storage identities and deliberately refuses live deployment; it is
 reference source for review and adaptation, not a general installer.
 
-Both paths were tested on an XMG CORE 15 / TongFang GM5ZN8W with a Ryzen 9 5900HX,
+Both paths were tested on an XMG Neo 15 e21 / TongFang GM5ZN8W with a Ryzen 9 5900HX,
 RTX 3080 Laptop GPU (GA104, `10de:249c`, subsystem `11141d05`), Windows 11 26200
 and NVIDIA 617.42. The AMD iGPU drives the internal panel; NVIDIA drives the
 external displays. VBS/HVCI remained enabled. Other machines and firmware
