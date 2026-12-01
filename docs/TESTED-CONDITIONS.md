@@ -70,4 +70,4 @@ and [UEFI's PCI protocol definitions](https://uefi.org/specs/UEFI/2.10/14_Protoc
 
 ## Later UEFI integration
 
-The UEFI blocker discussion above describes the earlier investigation. On 30 November I validated the narrowly pinned native transport and internal route described in [UR4-r3](../uefi/README.md). I retain the older evidence as historical context, not as a claim that no UEFI implementation now exists.
+The UEFI blocker discussion above describes the earlier investigation. The narrowly pinned native transport and internal route described in [UR4-r3](../uefi/README.md) passed validation on 30 November. The older evidence provides historical context; the current UEFI implementation has separate requirements and results.

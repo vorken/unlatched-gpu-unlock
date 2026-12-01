@@ -7,8 +7,8 @@ source verifier generates an unsigned review package only; VerifyFiles is its
 only package action. There is no automatic signing, trust import, installation,
 arming, task registration, power change or reboot in the build workflow.
 
-For a reviewed signed delivery, the operator supplies the exact NVIDIA
-instance and signer with -GpuInstanceId and -SignerThumbprint. Both values are
+A reviewed signed delivery requires the exact NVIDIA instance and signer
+through -GpuInstanceId and -SignerThumbprint. Both values are
 validated and propagated into the two protected SYSTEM task actions. Examples
 use neutral paths; never copy an OEM number or another machine's instance.
 

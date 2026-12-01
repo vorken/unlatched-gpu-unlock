@@ -3,7 +3,7 @@
 # Publishing the combined experimental source
 
 Target: [vorken/unlatched-gpu-unlock](https://github.com/vorken/unlatched-gpu-unlock).
-I chose the existing public repository, with Windows and UEFI as separate
+The existing public repository contains Windows and UEFI as separate
 components. This update uses its existing public history, not the private
 workspace history or a new fork. It does not need a private-review repository
 or a repository visibility change.

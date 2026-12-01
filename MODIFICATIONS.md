@@ -2,11 +2,11 @@
 <!-- Modified for Unlatched, 2026-11-28: record final experimental publication scope. -->
 # Modification notices
 
-On 30 November 2026 I added [UR4-r3 UEFI source](uefi/README.md), with its
+The 30 November 2026 addition of [UR4-r3 UEFI source](uefi/README.md) includes
 [separate modification record](uefi/MODIFICATIONS.md), inherited credits,
-synthetic storage identities and sanitized evidence. I left the Windows
-driver/controller algorithms unchanged. I extended the source checker for
-the separate UEFI review status and retained EDK2 licensing; local generated
+synthetic storage identities and sanitized evidence. Windows driver/controller
+algorithms remain unchanged. The source checker covers the separate UEFI
+review status and retained EDK2 licensing; locally generated
 firmware comparisons, payloads and validation outputs stay out of archives.
 
 Modified 27 November 2026 for unlatched-gpu-unlock. The immediate base is
@@ -45,7 +45,7 @@ Modified 28 November 2026: add display-timeout evidence and explicit publication
 
 Modified 28 November 2026: documentation/evidence-only regular manual-refill snapshot. Scope the manual gate to the demonstrated enabled-session path and retain disabled resume under recovery. No driver/controller/tool/test/build/licence change.
 
-Modified 28 November 2026: final experimental source-release preparation on explicit operator instruction. Waive remaining recovery/full-shutdown publication tests without rewriting their actual false pass flags. Extend only release-checker waiver metadata/models and source packaging readiness reporting; native driver/controller/host/build unchanged. Rewrite release-facing status and contact, correct stale r3/count references, retain recovery guidance and all evidence.
+Modified 28 November 2026: final experimental source-release preparation with explicit publication authorization. Waive remaining recovery/full-shutdown publication tests without rewriting their actual false pass flags. Extend only release-checker waiver metadata/models and source packaging readiness reporting; native driver/controller/host/build unchanged. Rewrite release-facing status and contact, correct stale r3/count references, retain recovery guidance and all evidence.
 
 Modified 28 November 2026: documentation-only follow-up records current read-only power settings, differentiates effective Fast Startup off from stored HiberbootEnabled=1, and explains historical missing EFI PCI I/O publication/device DMA permissions accurately. Native/code/tests/tools/build unchanged from the immediately preceding release-ready snapshot.
 
@@ -53,4 +53,8 @@ Modified 28 November 2026: clarify yuuichirou0808 prior PCI-state/Code 43 work, 
 
 ## Combined description update — 1 December 2026
 
-I rewrote the project overview, About-description metadata, component landing pages, documentation index and release notes for both Windows and UEFI. I added a sanitized report of the unresolved overnight graphics failure. I retained all native code, build paths, licences, upstream notices and prior evidence bytes. The new source-publication description does not convert an untested case or observed failure into a pass.
+The project overview, About-description metadata, component landing pages, documentation index and release notes cover both Windows and UEFI. A sanitized report documents the unresolved overnight graphics failure. All native code, build paths, licences, upstream notices and prior evidence bytes are retained. The new source-publication description does not convert an untested case or observed failure into a pass.
+
+## Description rewrite — 1 December 2026
+
+Project descriptions, build instructions, credits, modification records and release guidance were rewritten for clarity. First-person wording is limited to recorded testing and measurements. This documentation update preserves runtime code, build inputs, upstream notices, numeric results, evidence bytes and hardware-test status.

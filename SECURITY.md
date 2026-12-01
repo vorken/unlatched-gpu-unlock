@@ -17,7 +17,7 @@ Windows-side automatic workers run as SYSTEM from protected installations.
 Exact image, signer where applicable, proof, task and boot identity checks
 matter. Follow the component's recovery instructions and preserve evidence
 before cleanup. Administrative compromise is outside these path protections.
-The AMD/iGPU driver is outside the implementation scope, even though my hybrid
+The AMD/iGPU driver is outside the implementation scope, although the hybrid
 test system also uses it. The [overnight graphics failure](uefi/docs/KNOWN-ISSUES.md)
 remains unresolved.
 

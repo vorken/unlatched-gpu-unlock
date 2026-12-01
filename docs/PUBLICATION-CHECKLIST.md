@@ -3,7 +3,7 @@
 # Combined source publication checklist
 
 - [x] Shared overview and separate Windows/UEFI landing pages, results and build paths.
-- [x] First-person project prose with Zagitta-led credits and preserved upstream notices.
+- [x] Clear project descriptions; first-person testing observations; Zagitta-led credits and preserved upstream notices.
 - [x] Distinct signing requirements: Windows test-signed filter versus UEFI with test signing off.
 - [x] Windows r5 native inputs and historical evidence retained; four waivers remain explicitly scoped.
 - [x] UEFI reviewed native inputs retained; synthetic reference profile refuses live deployment.
@@ -13,10 +13,12 @@
 - [x] Short performance gains, slower 1 × 2K inference, thermal flags and accuracy limits disclosed.
 - [x] Source-only distribution excludes private identities, firmware, keys, raw dumps and executable payloads.
 - [x] Strict source checks, privacy/licence scan, publication models and input-preservation checks.
-- [ ] Retain the exact final staged index and source archive in the local preparation receipt.
-- [ ] Push the reviewed commit to the existing public repository and verify its About metadata.
+- [x] Exact staged index and source archive retained in the 1 December preparation receipt.
+- [x] Combined Windows/UEFI source published in the existing public repository, with matching About metadata.
 
-The last two actions are recorded by the local preparation/publication receipts;
-this checklist alone is not evidence of a remote upload. I do not publish the
-private signed Windows delivery or the hardware-tested private UEFI profile.
+The original combined-source publication is commit
+[`e9e2f30`](https://github.com/vorken/unlatched-gpu-unlock/commit/e9e2f30af3d547318ce0be904a74a01097140d9a).
+Later documentation updates retain separate validation and publication receipts;
+this checklist alone is not evidence of a later remote upload. The private signed
+Windows delivery and hardware-tested private UEFI profile are excluded.
 See [publication steps](PREPUBLICATION-STEPS.md).

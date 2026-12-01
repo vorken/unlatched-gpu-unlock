@@ -56,6 +56,6 @@ evidence; the complete MMA/UltraBERT comparison belongs to the first boot.
 Later display-timeout MMA retained unlocked ratios and a healthy monitor;
 regular enabled-session manual refill also passed. Retry/exhaustion/fallback,
 disabled recovery/re-enrollment and full shutdown/full-boot remain untested.
-The operator waived those hardware cases only as source-publication
+Those hardware cases were explicitly waived only as source-publication
 requirements. Native policy and recovery guards remain intact. See
 PUBLICATION-READINESS.md and PREPUBLICATION-STEPS.md for the release scope.

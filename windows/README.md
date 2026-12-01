@@ -4,7 +4,7 @@
 
 [Project overview](../README.md) · [Separate UEFI path](../uefi/README.md)
 
-This page covers the Windows driver and its November 2026 evidence. The later UEFI overnight failure is documented separately in [known issues](../uefi/docs/KNOWN-ISSUES.md). I do not treat either component's tests as validation of the other.
+This page covers the Windows driver and its November 2026 evidence. The later UEFI overnight failure is documented separately in [known issues](../uefi/docs/KNOWN-ISSUES.md). Each component requires its own validation.
 
 Run [Zagitta's GPU unlock](https://github.com/Zagitta/gpu-unlock) at boot on
 Windows, before NVIDIA initializes the GPU. **The unlock engine and technique
@@ -35,7 +35,7 @@ interface/DMA blocker](../docs/TESTED-CONDITIONS.md).
 ## What it achieves
 
 The unlock removes the observed tensor rate cap in FP16/BF16 with FP32
-accumulation and in TF32. Short first-r5-boot MMA measurements were:
+accumulation and in TF32. I measured the following short MMA rates on the first r5 boot:
 
 | Operation | Stock | r5 unlocked |
 | --- | ---: | ---: |
@@ -43,8 +43,8 @@ accumulation and in TF32. Short first-r5-boot MMA measurements were:
 | BF16 inputs, FP32 accumulation | 42.3 TFLOPS | 83.2–84.1 TFLOPS |
 | TF32 | 21.1 TFLOPS | 41.1–41.6 TFLOPS |
 
-Controls did not show that doubling. Matched warm inference with a selected
-Haiku-supervised UltraBERT-150M student measured:
+Controls did not show that doubling. I also tested matched warm inference with
+a selected Haiku-supervised UltraBERT-150M student:
 
 | Batch x context | Stock tokens/s | r5 tokens/s | Gain |
 | --- | ---: | ---: | ---: |
@@ -79,7 +79,7 @@ login and reports accepted boot proof and sampled NVIDIA/monitor health;
 it does not measure current tensor throughput.
 
 Two consecutive normal r5 boot/renewal cycles passed. The real login window,
-SYSTEM task identities/security, my payload hash/ACL traversal and a
+SYSTEM task identities/security, the protected payload hash/ACL traversal and a
 regular enabled-session manual refill were checked. After ordinary display
 timeout, MMA retained unlocked ratios and monitoring remained healthy through
 430 dropped diagnostic events. Absolute rates and controls were lower in that
@@ -87,7 +87,7 @@ later run (67.0/65.2/32.8 TFLOPS); the cause is unestablished.
 
 **Hardware scenarios left untested:** login-restart retry/exhaustion/fallback,
 disabled-session recovery/re-enrollment and full shutdown/power-on behavior.
-I accepted these limitations for this experimental source release;
+These limitations were accepted for this experimental source release;
 they are recorded as publication waivers, never test passes. Sleep, hibernation
 or D3cold can erase the unlock. No long-duration, broad accuracy, other-GPU or
 GPU-power-loss persistence claim is made. Native safety guards remain intact.

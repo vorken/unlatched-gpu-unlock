@@ -2,7 +2,7 @@
 <!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI source publication scope. -->
 # Combined experimental source publication
 
-I prepared this update on 1 December 2026 for the existing public repository,
+This update was prepared on 1 December 2026 for the existing public repository,
 `vorken/unlatched-gpu-unlock`. It combines the Windows 0.10.8 r5 reviewfix1
 source with the UEFI UR4-r3 reference source. Native inputs remain identical to
 the separately reviewed exports. The root Windows version stays 0.10.8; this
@@ -13,17 +13,17 @@ The [Windows gate](../RELEASE-GATE.json) retains its historical evidence and
 four explicit publication waivers. The [UEFI gate](../uefi/RELEASE-GATE.json)
 is separate, with synthetic identities and live deployment disabled.
 
-**Known runtime failure:** my private UEFI-unlocked profile developed an
+**Known runtime failure:** the private UEFI-unlocked profile developed an
 overnight graphics deadlock and fatal NVIDIA timeout recovery on 1 December.
-The original trigger and any unlock contribution remain unresolved. I include
-[the incident](../uefi/docs/KNOWN-ISSUES.md) and sanitized findings in this update.
+The original trigger and any unlock contribution remain unresolved. This update
+includes [the incident](../uefi/docs/KNOWN-ISSUES.md) and sanitized findings.
 A later successful boot/renewal is not a fix or a new performance measurement.
 
 ## UEFI evidence and limits
 
-I demonstrated a normal internal-SSD boot without USB/F7, connected displays,
-matching engine/cleanup/handoff proof, one retry admission and healthy renewal
-of seven future attempts. Full-rate MMA measured 84.2/84.2/42.1 TFLOPS for
+Recorded tests demonstrate normal internal-SSD boot without USB/F7, connected
+displays, matching engine/cleanup/handoff proof, one retry admission and healthy
+renewal of seven future attempts. Full-rate MMA measured 84.2/84.2/42.1 TFLOPS for
 FP16/BF16-to-FP32 and TF32. Selected inference has separately documented gains,
 a noisy 1 × 2K regression, thermal slowdown and limited saved-score checks.
 
@@ -50,11 +50,11 @@ Its publication decisions do not claim UEFI stability or broader compatibility.
 | UltraBERT inference | Both complete runs retained; all-six-pass median, +35.8% at 1x32K; no clear 1x2K gain |
 | Output checks | Four saved full-window scores match exactly per run; unchanged checkpoint/source |
 | Display timeout/monitor | Unlocked MMA ratios and healthy advancing watch despite 430 dropped diagnostic events; lower absolute rates/controls, cause unknown |
-| Regular manual refill | The task I ran was Ready/result 0 and fresh five-attempt future bank, enabled session with an already-full bank |
-| Deployment/status | Saved exact SYSTEM task XML/security reviewed; my protected payload hash/ACL traversal passed; actual login window observed |
+| Regular manual refill | Task Ready/result 0 and a fresh five-attempt future bank, enabled session with an already-full bank |
+| Deployment/status | Saved exact SYSTEM task XML/security reviewed; protected payload hash/ACL traversal passed; actual login window observed |
 | Offline code validation | 13 suites/62 retained host checks, 611 model executions, 27 rejected negative variants, two clean WDK analysis builds/INFs/unsigned images |
 
-I removed the remaining hardware-test publication requirements.
+The remaining Windows hardware-test publication requirements were explicitly waived.
 RELEASE-GATE.json retains false actual pass flags and explicit publication-only
 waivers for retry/fallback, five-attempt exhaustion, recovery/re-enrollment
 (including disabled resume), and full shutdown/full-boot behavior. These are
@@ -86,8 +86,8 @@ and survival of GPU power loss were not measured.
 
 ## Distribution and final source checks
 
-I preserve Zagitta-led engine credit, the Windows and UEFI bases, their upstream
-lineage, TianoCore headers and applicable licence notices. The package contains
+Zagitta-led engine credit, the Windows and UEFI bases, their upstream lineage,
+TianoCore headers and applicable licence notices are preserved. The package contains
 source and reviewed small fixtures, excluding firmware, executable payloads,
 private deployment identities, keys, raw memory dumps, models and datasets.
 The final local preparation receipt records source checks, archive/index

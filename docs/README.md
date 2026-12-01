@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 # Documentation index
 
-I keep the Windows and UEFI paths separate so signing, boot policy and test
-results are not confused between them.
+Windows and UEFI documentation covers each path's signing requirements, boot
+policy and test results separately.
 
 | Area | Entry points |
 | --- | --- |

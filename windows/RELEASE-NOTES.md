@@ -26,11 +26,11 @@ Ordinary display timeout retained unlocked MMA ratios and healthy monitoring
 through 430 dropped diagnostic entries. Later absolute rates and controls were
 lower; the cause is unknown. Regular manual replacement of an already-full,
 enabled future bank passed. SYSTEM task/security and actual login-window
-checks are documented with their distinct capture/my-report scopes.
+checks distinguish captured evidence from reported observations.
 
-I accepted **untested** retry/exhaustion/fallback, disabled-session
-recovery/re-enrollment and full shutdown/full-boot behavior for this experimental
-source release. These are publication waivers, not test passes. Native safety
+**Untested** retry/exhaustion/fallback, disabled-session recovery/re-enrollment
+and full shutdown/full-boot behavior were accepted as limitations of this
+experimental source release. These are publication waivers, not test passes. Native safety
 guards and recovery instructions remain intact. Sleep/hibernation/D3cold can
 erase the unlock. No broad hardware, general accuracy, long-duration stability
 or complete application-pipeline claim is made.

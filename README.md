@@ -2,15 +2,15 @@
 <!-- Modified for Unlatched, 2026-12-01: combined Windows/UEFI overview and current stability disclosure. -->
 # Unlatched GPU Unlock — Windows and UEFI
 
-I integrate [Zagitta's NVIDIA tensor-rate unlock](https://github.com/Zagitta/gpu-unlock)
+This project integrates [Zagitta's NVIDIA tensor-rate unlock](https://github.com/Zagitta/gpu-unlock)
 through two boot paths: a Windows KMDF filter and a native UEFI application.
-**The unlock engine and technique are Zagitta's.** I provide the integration,
-transport, boot/recovery tooling and validation described in
+**The unlock engine and technique are Zagitta's.** The integration, transport,
+boot/recovery tooling and validation are described in
 [credits](CREDITS.md) and [provenance](PROVENANCE.json).
 
 **Experimental source, tested on one laptop.** I measured the intended tensor-rate
-increase, but I have not established general compatibility or reliable long-term
-operation. On 1 December 2026, my UEFI-unlocked test boot suffered an overnight
+increase; general compatibility and reliable long-term operation remain
+unestablished. On 1 December 2026, the UEFI-unlocked test boot suffered an overnight
 graphics deadlock and failed NVIDIA timeout recovery (`0x116`). The trigger is
 unresolved. See the [incident and other UEFI limits](uefi/docs/KNOWN-ISSUES.md).
 
@@ -21,7 +21,7 @@ unresolved. See the [incident and other UEFI limits](uefi/docs/KNOWN-ISSUES.md).
 | Windows — 0.10.8 r5 reviewfix1 | KMDF lower filter before NVIDIA initialization | Locally test-signed driver; Windows test signing on; Secure Boot off | [Windows source, build and recovery](windows/README.md) |
 | UEFI — UR4-r3 | Native EFI unlock before handing off to the original Windows loader | No experimental Windows filter; test signing off; Secure Boot off; exact A15 firmware/storage profile | [UEFI source, profile and build](uefi/README.md) |
 
-I use these as alternative paths. The UEFI readiness checks require the
+These are alternative boot paths. The UEFI readiness checks require the
 experimental Windows filter to be absent. The published UEFI controller has
 synthetic storage identities and deliberately refuses live deployment; it is
 reference source for review and adaptation, not a general installer.
@@ -54,7 +54,7 @@ inference by about 17–36% on Windows r5 and 18–37% on UEFI. The latest UEFI
 1 × 2K case was noisy and **29.6% slower** than the saved stock run. Both UEFI
 inference runs reached 87°C with sampled thermal slowdown. Four saved full-window
 scores matched exactly per run; that does not establish general model accuracy.
-I make no training-speed or complete filing-pipeline claim.
+Training speed and complete filing-pipeline throughput were not measured.
 
 See [Windows results](docs/RESULTS.md), [UEFI results](uefi/docs/RESULTS.md),
 and [current known issues](uefi/docs/KNOWN-ISSUES.md) for complete conditions,
@@ -69,15 +69,15 @@ ranges and limitations. Earlier Windows publication waivers are not UEFI tests.
 - [`tests/`](tests) and [`tools/`](tools): host models, source checks, packaging and asset preparation.
 - [`firmware/`](firmware/NOTICE.md): local preparation tools and asset provenance; no firmware payloads.
 
-I retained the existing source/build paths so the Windows build and tests keep
-their reviewed inputs. The two landing pages explain their own build and
+The existing source/build paths are retained so the Windows build and tests
+keep their reviewed inputs. The two landing pages explain their own build and
 deployment constraints. Building this source does not install or enroll either path.
 
 ## Credits, distribution and reporting
 
-I reused the credited Windows engine port and UEFI compatibility/I/O base,
-including their upstream lineage and TianoCore headers. I distinguish those
-contributions from my native transport, DMA ownership, boot routing, bounded
+The integrations reuse the credited Windows engine port, UEFI compatibility/I/O
+base and TianoCore headers. Their upstream lineage is documented separately from
+the project-specific native transport, DMA ownership, boot routing, bounded
 attempt policy and validation work. See [project credits](CREDITS.md),
 [UEFI credits](uefi/CREDITS.md) and the preserved component notices.
 

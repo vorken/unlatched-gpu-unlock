@@ -77,7 +77,7 @@ that private model/workload, not a publicly reproducible model benchmark.
 Two consecutive automatic r3 boots consumed their strict tickets durably at Fill
 using the registry flush; the marker fallback was not needed in either boot. The engine returned zero,
 the selector record showed the unlocked values, MSI replay verified and NVIDIA
-started with problem 0. The operator reported normal displays. The monitor
+started with problem 0. Normal displays were reported. The monitor
 acknowledged each boot and minted a distinct future ticket after each. That future ticket
 and automatic state remained unchanged during the MMA/model measurements.
 
@@ -179,7 +179,7 @@ See [sanitized second-boot evidence](evidence/r5-second-normal-boot-20261128.jso
 
 ## Later second-boot display-timeout check
 
-After an operator-reported ordinary display timeout and normal return, the
+After a reported ordinary display timeout and normal return, the
 pinned MMA unlocked-ratio gate passed: FP16-to-FP32 67.0, BF16-to-FP32 65.2,
 TF32 32.8 TFLOPS; FP16 accumulation control 66.0 and scalar FP32 15.4.
 These absolute rates are lower than the earlier 84/84/42 run, and the controls
@@ -197,8 +197,7 @@ See [sanitized idle evidence](evidence/r5-after-display-timeout-20261128.json).
 
 ## Regular manual future-bank replacement
 
-The operator ran the no-trigger replenishment task once on the existing enabled
-session. Task Ready/result 0 and a fresh run time pair with a new future bank:
+The no-trigger replenishment task was run once on the existing enabled session. Task Ready/result 0 and a fresh run time pair with a new future bank:
 new session/first-attempt identity, max=5, used=0/remaining=5, Mode=4/enabled=1,
 same armed-in boot/baseline and expected image/INF. Arm timestamp/FILETIME and
 first-attempt XOR identity are consistent. last_acknowledged=null is expected
@@ -209,6 +208,6 @@ depleted/exhausted or disabled-session recovery, nor subsequent consumption of
 this new ticket. No current GPU-rate test or independent live query was run by
 the reviewer. The provided signed BootStatus validates its retry-journal fields;
 no separate new binary journal was exported. Disabled resume remains untested;
-the operator waived recovery/re-enrollment and full shutdown/full-boot as
+recovery/re-enrollment and full shutdown/full-boot were explicitly waived as
 publication requirements, alongside retry/exhaustion/fallback. These hardware
 flags remain false, not passed. [Sanitized evidence](evidence/r5-regular-manual-refill-20261128.json).

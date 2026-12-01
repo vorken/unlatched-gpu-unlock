@@ -83,7 +83,7 @@ python -B .\tools\package_source.py --output .\build\unlatched-source-review.zip
 ```
 
 The strict source readiness command passes for the reviewed release metadata,
-including explicit operator waivers for the four untested hardware cases. It
+including explicit publication waivers for the four untested hardware cases. It
 still refuses missing evidence, final approval or unwaived requirements.
 A pass means source publication readiness; it is not complete hardware or
 production-driver certification and never uploads anything.
