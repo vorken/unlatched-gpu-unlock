@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "spdx_license": "GPL-2.0-only",
+  "modified": "2026-12-01",
+  "component": "UEFI UR4-r3",
+  "purpose": "Navigation for diagnosis, coherent profile adaptation, offline builds and review",
+  "source_metadata_only_not_live_state": true,
+  "reference_profile": {
+    "public_deployment_enabled": false,
+    "unique_identifiers_are_synthetic": true,
+    "tested_geometry_and_efi_paths_retained": true,
+    "machine": "XMG CORE 15 / TongFang GM5ZN8W, Ryzen 9 5900HX, RTX 3080 Laptop GA104",
+    "gpu_pci_id": "10de:249c",
+    "gpu_subsystem": "11141d05",
+    "firmware": "N.1.61A15",
+    "windows_driver": "617.42",
+    "tested_vbs_hvci_enabled": true,
+    "tested_windows_test_signing_enabled": false,
+    "tested_secure_boot_enabled": false
+  },
+  "architecture": {
+    "missing_in_captured_hybrid_mode": "GPU endpoint and parent bridge EFI_PCI_IO_PROTOCOL publication",
+    "available_access": ["EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL", "EDKII_IOMMU_PROTOCOL"],
+    "iommu_disabled_or_bypassed": false,
+    "private_pci_adapter_installed_as_firmware_protocol": false,
+    "iommu_grant_handle": "Application loaded-image handle, on the audited A15-specific path",
+    "iommu_grant_mapping": "Owned token returned by root-bridge Map",
+    "portable_loaded_image_handle_recipe": false,
+    "display_result": "AMD internal-panel and NVIDIA external-display paths remain usable in the tested configuration"
+  },
+  "source_map": [
+    {"id": "dispatcher", "path": "uefi/source/bootstrap.c", "symbols": ["bootstrap_main", "BootEntryMatches", "BootQueue"], "role": "Validate enrolled source/session and queue bounded BootNext before the application"},
+    {"id": "application", "path": "uefi/source/app.c", "symbols": ["efi_main", "HaltUnsafe"], "role": "Sequence admission, spending, engine, cleanup, proof and Windows handoff"},
+    {"id": "route", "path": "uefi/source/native_route.c", "symbols": ["IrPath", "IrFind", "UaRouteOpen", "UaRouteStart"], "role": "Bind unique source/Windows partitions and loaded image handles to the same NVMe prefix"},
+    {"id": "policy", "path": "uefi/source/auto_policy.c", "symbols": ["UaOpen", "UaConsume", "UaComplete", "UaHandoff"], "role": "Same-boot guard, durable attempt spend and current-boot result"},
+    {"id": "abi", "path": "uefi/source/auto_protocol.h", "symbols": ["UaSource", "UaWindows", "UA_BANK", "UA_RECEIPT", "UA_OPTIONS"], "role": "Native storage identities and packed policy/proof formats"},
+    {"id": "transport", "path": "uefi/source/root_transport.c", "symbols": ["GuRootDiscover", "GuRootPrepare", "UrSnapshot", "UrTablesCheck", "GuRootContainment", "GuRootFinish", "GuRootClean", "GuArenaAllocate", "GuArenaFreeExact", "UrProfile", "GuRootDisplay", "UrPolicy"], "role": "Root-bridge PCI/BAR access, owned DMA mappings, firmware grants, proof and cleanup"},
+    {"id": "arena_limits", "path": "uefi/source/root_transport.h", "symbols": ["GU_ARENA_BYTES", "GU_BANK_BYTES", "GU_BANK_COUNT"], "role": "Arena and strictly below-512-page mapping bounds"},
+    {"id": "firmware_observer", "path": "uefi/source/observer/permission_probe.c", "symbols": ["DpPreamble", "DpImage", "DpAllowed", "DpRead", "DpTables", "DpFindRoot", "DpFindAudio"], "role": "Pinned firmware/private context observations and allocated-RAM read gates"},
+    {"id": "iommu_api", "path": "uefi/source/observer/iommu_protocol.h", "symbols": ["EDKII_IOMMU_PROTOCOL", "EDKII_IOMMU_ACCESS_READ", "EDKII_IOMMU_ACCESS_WRITE"], "role": "Retained credited EDK2 interface, not a guarantee of private firmware behavior"},
+    {"id": "engine", "path": "uefi/source/vendor/unlock_610.c", "symbols": ["gpu_unlock_610_load_shared", "gpu_unlock_610_unlock"], "role": "Credited unlock firmware/selector/reset transaction"},
+    {"id": "port", "path": "uefi/source/port.c", "symbols": [], "role": "Linux/PCI adaptation used by the retained engine"},
+    {"id": "assets_and_log", "path": "uefi/source/app_io.c", "symbols": ["GuLoadAssets", "GuIoSeal", "GuIoClose", "GuIoVerified"], "role": "Pinned assets and exact log write/readback lifecycle"},
+    {"id": "local_identity", "path": "uefi/operator/Identity.ps1", "symbols": ["Get-Gu970Disk", "Get-Gu970ExpectedPartitions", "Get-UaIdentity"], "role": "Synthetic public refusal and complete local disk/partition verification"},
+    {"id": "controller", "path": "uefi/operator/Common.ps1", "symbols": ["Get-UaReadiness", "Get-UaWindowsLoader", "Copy-UaPayload", "Invoke-UaInstall", "Get-UaProtectedRequest", "Invoke-UaCollect", "Invoke-UaDisable"], "role": "Readiness, protected enrollment/collection, task/ACL/payload validation and recovery"},
+    {"id": "windows_protocol", "path": "uefi/operator/Protocol.cs", "symbols": ["Source", "Target", "LoadOption", "ValidateProof", "ReadBank", "Acknowledge", "SameBootOption"], "role": "Matching C# ABI, storage identities, boot options, proof and renewal"},
+    {"id": "windows_state", "path": "uefi/operator/StateReader.ps1", "symbols": ["Get-Ur3State"], "role": "Windows/GPU state capture with a deliberately unenrolled public GPU-instance profile"},
+    {"id": "monitor", "path": "uefi/operator/BootMonitor.ps1", "symbols": [], "role": "Protected healthy-boot acknowledgement entry point"}
+  ],
+  "profile_dependencies": [
+    {
+      "id": "storage",
+      "inspect": "Actual disk model/geometry, original Windows ESP, source ESP, complete preserved partition layout and EFI device paths",
+      "binding_points": ["abi", "route", "dispatcher", "windows_protocol", "local_identity", "controller"],
+      "source_guid_symbols": ["UaSource", "Source"],
+      "target_guid_symbols": ["UaWindows", "Target"],
+      "source_offset_bytes": 321332969472,
+      "source_size_bytes": 805306368,
+      "target_offset_bytes": 1048576,
+      "target_size_bytes": 104857600,
+      "logical_sector_bytes": 512,
+      "source_filesystem": "FAT32",
+      "source_allocation_unit_bytes": 4096,
+      "source_label": "GU_INTERNAL",
+      "source_drive_letter": null,
+      "same_nvme_device_path_prefix_required": true,
+      "shell_fs_number_is_identity": false,
+      "guide": "uefi/docs/BOOT-LAYOUT.md"
+    },
+    {
+      "id": "firmware",
+      "inspect": "Exact extracted PE/code hashes, callback locations, private globals, context and supported translation format",
+      "binding_points": ["firmware_observer", "transport"],
+      "profile": "uefi/BIOS-PROFILE.json",
+      "generator": "uefi/tools/prepare_bios_fingerprints.py",
+      "generated_header_excluded_from_source": "uefi/source/observer/bios_fingerprints.h",
+      "reference_modules": ["PciBus", "AmdNbioIOMMUDxe", "PciRootBridge"],
+      "runtime_critical_fingerprints": ["root bridge", "IOMMU"],
+      "diagnostic_distinction": "Some PCI-tree observations are diagnostic; inspect DpPreamble return conditions rather than promoting every log line to a gate",
+      "a17_supported_by_current_profile": false
+    },
+    {
+      "id": "gpu_display",
+      "inspect": "GPU/audio/parent PCI identity and state, root bridge, BAR/profile constants, hybrid policy and exact GOP/framebuffer conditions",
+      "binding_points": ["application", "transport", "firmware_observer", "windows_state"],
+      "device_topology": {"gpu": "01:00.0", "audio": "01:00.1", "parent": "00:01.1"},
+      "dgpu_only_mode_required_by_tested_route": false
+    },
+    {
+      "id": "windows_deployment",
+      "inspect": "Selected NVIDIA instance/image/INF, code-integrity state, payload manifest, original loader signature, protected request/task/action/ACLs",
+      "binding_points": ["controller", "windows_state", "windows_protocol", "monitor"],
+      "local_payload_manifest": "uefi/MANIFEST.json",
+      "public_ready_to_install_manifest_and_profile_supplied": false,
+      "guide": "uefi/docs/AI-WORKFLOW.md"
+    }
+  ],
+  "efi_files": {
+    "dispatcher": "\\EFI\\GA104\\UR4\\AUTO-BOOT.efi",
+    "application": "\\EFI\\GA104\\UR4\\GA104-UR4.efi",
+    "assets_directory": "\\EFI\\GA104\\UR4\\ASSETS",
+    "original_windows_loader": "\\EFI\\Microsoft\\Boot\\bootmgfw.efi"
+  },
+  "dma_contract": {
+    "arena_bytes": 100663296,
+    "page_bytes": 4096,
+    "map_pages_strictly_less_than": 512,
+    "map_pages_maximum": 511,
+    "map_piece_count": 49,
+    "full_requested_mapping_required": true,
+    "initial_effective_permissions": 0,
+    "grant_access_bits": 3,
+    "revoke_access_bits": 0,
+    "grant_proof": "Owned physical backing, full leaf snapshots, effective permissions, unchanged neighbors, unchanged context and fresh read cache",
+    "free_requires": "Owned exact allocation plus containment, revocation and unmap absence proof",
+    "uncertain_cleanup_action": "Retain resources and unsafe-stop; do not assume Windows handoff is safe"
+  },
+  "boot_policy": {
+    "uefi_attempt_budget": 7,
+    "separate_windows_filter_attempt_budget": 5,
+    "queue_retry_before_application_on_attempts": [1, 2, 3, 4, 5, 6],
+    "attempt_7_queues_retry": false,
+    "minimum_healthy_windows_seconds": 180,
+    "policy_bytes": 96,
+    "engine_receipt_bytes": 176,
+    "dispatcher_trace_bytes": 64,
+    "load_options_bytes": 24,
+    "trace_is_engine_proof": false,
+    "old_engine_zero_is_current_boot_proof": false
+  },
+  "build_steps": [
+    {"id": "toolchain", "action": "Set local UNLATCHED_TOOLCHAIN to llvm-mingw-20261020-ucrt-x86_64", "requires": ["local pinned toolchain"], "hardware_or_boot_writes": false},
+    {"id": "bios_header", "program": "python", "argv": ["-B", "uefi/tools/prepare_bios_fingerprints.py", "--pci-bus", "<local-PciBus-PE>", "--iommu", "<local-AmdNbioIOMMUDxe-PE>", "--root-bridge", "<local-PciRootBridge-PE>"], "requires": ["three exact local A15 PE images"], "hardware_or_boot_writes": false},
+    {"id": "assets", "program": "python", "argv": ["-B", "tools/prepare_firmware.py", "--inputs", "<local-pinned-input-directory>", "--output", "uefi/payload/ASSETS"], "requires": ["existing uefi/payload parent", "local pinned firmware inputs"], "hardware_or_boot_writes": false},
+    {"id": "application", "shell": "PowerShell", "command": "& ./uefi/source/Build.ps1 -Toolchain $env:UNLATCHED_TOOLCHAIN", "requires": ["toolchain", "bios_header", "assets"], "hardware_or_boot_writes": false},
+    {"id": "dispatcher", "shell": "PowerShell", "command": "& ./uefi/source/Build-Bootstrap.ps1 -Toolchain $env:UNLATCHED_TOOLCHAIN", "requires": ["toolchain"], "hardware_or_boot_writes": false},
+    {"id": "host_models", "action": "Set local UNLATCHED_VBIOS to the pinned board fixture and follow BUILD.md host/controller model sequence", "requires": ["local VBIOS fixture", "host toolchain", "Windows PowerShell 5.1 and PowerShell 7"], "guide": "uefi/docs/BUILD.md", "hardware_or_boot_writes": false}
+  ],
+  "diagnostic_routes": [
+    {"symptom": "public profile not enrolled", "inspect": ["local_identity", "windows_state"], "next": "Collect actual local profile and enumerate all binding points; do not delete the refusal as a stand-alone fix"},
+    {"symptom": "missing endpoint PCI I/O in hybrid mode", "inspect": ["transport", "firmware_observer"], "next": "Distinguish missing endpoint publication from an absent IOMMU"},
+    {"symptom": "firmware fingerprint or context differs", "inspect": ["firmware_observer", "transport"], "next": "Identify the changed module/context and stop treating the old exact profile as validated"},
+    {"symptom": "Map success but no usable DMA", "inspect": ["transport"], "next": "Check full length, token shape, physical backing, permission grant and neighbor proof"},
+    {"symptom": "unsafe cleanup stop", "inspect": ["transport", "application"], "next": "Preserve first failure, ownership and containment evidence; do not free retained resources by assumption"},
+    {"symptom": "Windows boots but current unlock is unproven", "inspect": ["dispatcher", "policy", "windows_protocol", "controller"], "next": "Match boot/session/epoch/attempt/entry and engine-cleanup proof before interpreting performance"},
+    {"symptom": "lower absolute tensor rate", "inspect": ["assets_and_log", "controller"], "next": "Compare same-binary controls, unlocked ratios, display/GPU activity, clocks and thermal/power telemetry; see RESULTS.md"},
+    {"symptom": "later display hang or reboot", "inspect": ["controller", "windows_state"], "next": "Preserve event/dump times and compare known issues; a good startup receipt is not stability proof"}
+  ],
+  "validation": {
+    "source_check": "python -B ./tools/check_publication.py --require-release-ready",
+    "json_syntax": "python -m json.tool ./uefi/INTEGRATION-MAP.json",
+    "uefi_build_and_models": "uefi/docs/BUILD.md",
+    "windows_build_and_models": "docs/BUILD.md",
+    "documentation_only_changes_do_not_require_gpu_benchmarks": true,
+    "changed_native_or_policy_guards_need_focused_models": true,
+    "hardware_success_inferred_from_build": false
+  },
+  "reading": {
+    "workflow": "uefi/docs/AI-WORKFLOW.md",
+    "technical": "uefi/docs/TECHNICAL.md",
+    "storage": "uefi/docs/BOOT-LAYOUT.md",
+    "build": "uefi/docs/BUILD.md",
+    "results": "uefi/docs/RESULTS.md",
+    "limits": "uefi/docs/KNOWN-ISSUES.md",
+    "credits": "uefi/CREDITS.md"
+  }
+}

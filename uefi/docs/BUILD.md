@@ -54,6 +54,15 @@ partition, writes boot variables, installs a task or runs the EFI unlock.
 
 ## Exact-profile adaptation
 
+Read the [tested boot layout and identity bindings](BOOT-LAYOUT.md) and
+[transport/IOMMU walkthrough](TECHNICAL.md) before interpreting the synthetic
+profile. The published geometry and EFI file paths are retained from the tested
+layout; unique identifiers are placeholders.
+
+The [integration map](../INTEGRATION-MAP.json) lists binding points and command
+prerequisites. The [AI workflow](AI-WORKFLOW.md) connects symptoms to source
+guards and explains the inspect/adapt/build sequence.
+
 The synthetic source/Windows GPT identities in auto_protocol.h and Protocol.cs
 are deliberately not an enrolled layout. Identity.ps1 refuses live use.
 The remaining geometry, device, A15 firmware and 617.42 driver gates remain

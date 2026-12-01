@@ -32,6 +32,12 @@ and NVIDIA 617.42. The AMD iGPU drives the internal panel; NVIDIA drives the
 external displays. VBS/HVCI remained enabled. Other machines and firmware
 versions need their own review and evidence. The UEFI A15 comparisons reject A17.
 
+The tested UEFI route preserves both the AMD internal-panel path and NVIDIA
+external-display paths without forcing dGPU-only mode. Its root-bridge/IOMMU
+transport addresses the missing endpoint PCI-I/O interface while retaining DMA
+permission checks. See [how the UEFI integration works](uefi/docs/TECHNICAL.md)
+and the [tested internal boot layout](uefi/docs/BOOT-LAYOUT.md).
+
 ## Measured results and limits
 
 The unlock removes the observed rate cap for FP16/BF16 inputs with FP32
@@ -72,6 +78,11 @@ ranges and limitations. Earlier Windows publication waivers are not UEFI tests.
 The existing source/build paths are retained so the Windows build and tests
 keep their reviewed inputs. The two landing pages explain their own build and
 deployment constraints. Building this source does not install or enroll either path.
+
+For AI-assisted diagnosis, adaptation and builds, start with the repository
+[AGENTS.md](AGENTS.md), the [UEFI source map](uefi/INTEGRATION-MAP.json) and
+[diagnosis/build workflow](uefi/docs/AI-WORKFLOW.md). The map identifies exact
+files, symbols, profile dependencies and checks; it is not live hardware proof.
 
 ## Credits, distribution and reporting
 

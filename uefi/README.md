@@ -21,6 +21,19 @@ disk-identity check deliberately refuses deployment. These synthetic identities
 and a general installer have not been hardware-tested.
 Building the source does not enroll a machine or enable automatic unlock.
 
+The tested hybrid route retains the AMD internal-panel path and NVIDIA external
+display paths without switching to dGPU-only mode. The missing firmware interface
+was the GPU's per-device PCI I/O protocol; the IOMMU itself remained active.
+See the [technical walkthrough](docs/TECHNICAL.md) for root-bridge access, owned
+DMA mappings, IOMMU permissions, the engine and handoff. The [boot-layout guide](docs/BOOT-LAYOUT.md)
+documents the real tested partition geometry and paths; only unique identifiers
+were substituted in the public reference profile.
+
+For a fork or coding assistant, [INTEGRATION-MAP.json](INTEGRATION-MAP.json)
+maps the implementation to exact files/symbols, attachment points, local inputs,
+build steps and diagnostic checks. Follow the [AI workflow](docs/AI-WORKFLOW.md)
+to inspect or adapt a profile without treating a source build as enrollment.
+
 ## Current stability issue
 
 On 1 December 2026, the UEFI-unlocked private-profile boot developed an overnight
