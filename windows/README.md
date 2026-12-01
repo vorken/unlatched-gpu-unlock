@@ -12,8 +12,8 @@ are Zagitta's.** The integration supplies framework DMA ownership, reset/MSI
 handoff, diagnostics and controller tools. See
 [credits](../CREDITS.md) and [source provenance](../PROVENANCE.json).
 
-**0.10.8 r5 reviewfix1 — experimental source release.** Tested on one XMG CORE
-15 / TongFang GM5ZN8W with an RTX 3080 Laptop GPU (GA104, 10de:249c, subsystem
+**0.10.8 r5 reviewfix1 — experimental source release.** Tested on one XMG Neo
+15 e21/ TongFang GM5ZN8W with an RTX 3080 Laptop GPU (GA104, 10de:249c, subsystem
 11141d05, revision A1), Ryzen 9 5900HX, Windows 11 26200 and NVIDIA 617.42.
 This is an AMD/NVIDIA hybrid MUX system: AMD drives the internal panel, NVIDIA
 drives two external displays. Firmware MUX mode and the AMD stack were unchanged.
