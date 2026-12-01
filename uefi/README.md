@@ -8,7 +8,7 @@ Windows engine port and parts of [tobecsw's UEFI port](https://github.com/tobecs
 See [credits](CREDITS.md), [provenance](PROVENANCE.json) and
 [integration changes](MODIFICATIONS.md).
 
-I tested the private exact profile on one XMG CORE 15 / TongFang GM5ZN8W,
+I tested the private exact profile on one XMG Neo 15 e21 / TongFang GM5ZN8W,
 Ryzen 9 5900HX and RTX 3080 Laptop GPU, GA104 10de:249c / subsystem 11141d05.
 BIOS N.1.61A15, EC1.36, Windows 11 26200 and NVIDIA 617.42 were used.
 VBS/HVCI stayed enabled; Windows test signing and Secure Boot were off.
